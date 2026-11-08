@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
+import "../features/virtual-tour/card.css";
 import rawPosts from "../content/posts.json";
 import s from "./Portfolio.module.css";
 import { services, matchesService, postCategories } from "../services";
@@ -272,7 +273,6 @@ function ProjectDialog({ post, onClose }) {
           <BeforeAfter repair={post.type === "repair"} images={post.images} onOpen={openPhoto} />
           {caption && <p className={s.description}>{caption}</p>}
           <SimilarWorkContact post={post} />
-          {post.virtualTour && <section className="tour-entry" aria-label="Recorrido virtual"><p>Explore este ambiente en tres dimensiones.</p><button ref={tourButton} onClick={() => setTourOpen(true)}>Recorrer en 3D</button></section>}
           {(post.type === "repair" ? ["Resultado", "Problema", "Intervenci\u00f3n"] : ["Antes", "Despu\u00e9s", "Durante", "Fotos"]).map((stage) => {
             const group = post.images.filter(
                 (im) => (im.stage || "Fotos") === stage,
@@ -287,10 +287,15 @@ function ProjectDialog({ post, onClose }) {
                   ? group.slice(group[0] === post.images[0] ? 1 : 0)
                   : group;
             return (
-              extra.length > 0 && (
+              (extra.length > 0 || (stage === "Durante" && post.virtualTour)) && (
                 <section key={stage} className={s.stage}>
                   <h3>{stage}</h3>
                   <div className={s.gallery}>
+                    {stage === "Durante" && post.virtualTour && <button className="tour-card" ref={tourButton} onClick={() => setTourOpen(true)} aria-label="Recorrer en 3D">
+                      <img src={post.virtualTour.preview || post.images[0]?.src} alt="Vista previa del recorrido" loading="lazy" />
+                      <span className="tour-card-person"><img src="/icons/tour/person.svg" alt="" /></span>
+                      <span className="tour-card-label">3D</span>
+                    </button>}
                     {extra.map((im, i) => (
                       <button
                         key={i}

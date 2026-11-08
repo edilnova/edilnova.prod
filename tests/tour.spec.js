@@ -14,6 +14,7 @@ test('tour loads on demand, renders and returns to the gallery',async({page})=>{
  await page.goto('http://localhost:5178');
  expect(models).toHaveLength(0);
  await page.getByRole('button',{name:'Ver trabajo: Remodelación de baño en La Comercial',exact:true}).click();
+ await expect(page.locator('section').filter({has:page.getByRole('heading',{name:'Durante',exact:true})}).getByRole('button',{name:'Recorrer en 3D',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Recorrer en 3D',exact:true}).click();
  await expect(page.locator('canvas')).toBeVisible();
  await expect(page.locator('.tour-message')).toHaveCount(0,{timeout:90000});
@@ -23,6 +24,7 @@ test('tour loads on demand, renders and returns to the gallery',async({page})=>{
  await page.getByLabel('Calidad',{exact:true}).selectOption('high',{timeout:10000});
  await expect(page.locator('.tour-message')).toHaveCount(0,{timeout:60000});
  await page.waitForTimeout(1200);
+ await page.locator('canvas').screenshot({path:'test-results/tour-preview.png'});
  await page.screenshot({path:'test-results/tour-desktop.png',timeout:15000});
  await page.getByRole('button',{name:'Salir del recorrido'}).click();
  await expect(page.locator('canvas')).toHaveCount(0);

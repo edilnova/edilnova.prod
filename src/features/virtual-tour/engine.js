@@ -29,7 +29,7 @@ export async function createTour(canvas, config, events) {
   camera.ellipsoid=new Vector3(.18,.7,.18); camera.ellipsoidOffset=new Vector3(0,-.85,0);
   camera.checkCollisions=true; scene.collisionsEnabled=true;
   camera.attachControl(canvas,true); camera.inputs.removeByType('FreeCameraKeyboardMoveInput');
-  camera.angularSensibility=3000;
+  camera.angularSensibility=matchMedia('(pointer: coarse)').matches ? 3000 : 1200;
   const pressed = new Set(); let disposed=false, frames=0, total=0;
   const go = pose => {pressed.clear(); camera.cameraDirection.setAll(0); camera.cameraRotation.setAll(0); camera.position.copyFromFloats(...pose.position); camera.rotation.set(pose.pitch || 0,pose.yaw || 0,0);};
   go(config.spawn);

@@ -11,6 +11,7 @@ if(!server.includes("import {installTours}")){
  server=server.replace("app.post('/api/posts',receiveMedia,savePublication);","installTours(app,{prod,content,incoming,enqueue:task=>{const result=pending.then(task);pending=result.catch(()=>{});return result;}});\napp.post('/api/posts',receiveMedia,savePublication);");
  await writeFile(path.join(editor,'server.mjs'),server);
 }
+if(!server.includes("app.use('/icons'")){server+="\napp.use('/icons',express.static(path.join(prod,'public/icons')));\n";await writeFile(path.join(editor,'server.mjs'),server);}
 let html=await readFile(path.join(editor,'public/index.html'),'utf8');if(!html.includes('src="/tours.js"'))await writeFile(path.join(editor,'public/index.html'),html.replace('</body>','<script type="module" src="/tours.js"></script></body>'));
 for(const file of ['tours.mjs','tour-validation.mjs','tour-validation.test.mjs','tours.test.mjs','tours.js'])await copyFile(path.join(root,'tools/local-editor-tours',file),path.join(editor,file==='tours.js'?'public/tours.js':file));
 const pkg=JSON.parse(await readFile(path.join(editor,'package.json'),'utf8'));pkg.dependencies['gltf-validator']='^2.0.0-dev.3.10';await writeFile(path.join(editor,'package.json'),JSON.stringify(pkg,null,2)+'\n');
