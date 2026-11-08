@@ -469,17 +469,17 @@
     ],
     "virtualTour": {
       "version": 1,
-      "model": "/tours/bano-2-v1.glb",
-      "preview": "/tours/bano-2-v1-preview.png",
+      "model": "/tours/bano-2-v2.glb",
+      "preview": "/tours/bano-2-v2-preview.png",
       "quality": "auto",
       "spawn": {
         "position": [
-          0.78,
-          1.6,
-          2.3200000000000003
+          0.76,
+          1.55,
+          2.3
         ],
         "yaw": 0,
-        "pitch": -0.16
+        "pitch": -0.3
       },
       "speed": 0.65,
       "ambient": 0.9,
@@ -496,9 +496,9 @@
       "colliders": [
         {
           "position": [
-            0.24,
+            0.29,
             0.5,
-            1.6
+            1.65
           ],
           "size": [
             0.48,
@@ -508,38 +508,38 @@
         },
         {
           "position": [
-            1.27,
+            1.22,
             0.4,
-            2.15
+            2.2
           ],
           "size": [
             0.66,
-            0.8,
+            0.46,
             0.4
           ]
         },
         {
           "position": [
-            1.32,
-            0.28,
-            1.45
+            1.27,
+            0.25,
+            1.5
           ],
           "size": [
-            0.52,
-            0.56,
+            0.55,
+            0.5,
             0.4
           ]
         },
         {
           "position": [
-            0.8,
+            0.48,
             1,
-            0.82
+            1.03
           ],
           "size": [
-            1.6,
-            2.0,
-            0.05
+            0.86,
+            2,
+            0.06
           ]
         }
       ],
@@ -547,19 +547,19 @@
         {
           "label": "Entrada",
           "position": [
-            0.78,
-            1.6,
-            2.3200000000000003
+            0.76,
+            1.55,
+            2.3
           ],
           "yaw": 0,
-          "pitch": -0.16
+          "pitch": -0.3
         },
         {
           "label": "Ducha",
           "position": [
-            0.8,
-            1.6,
-            0.48
+            1.02,
+            1.55,
+            0.6
           ],
           "yaw": -0.8,
           "pitch": -0.12,
@@ -743,17 +743,17 @@
     ],
     "virtualTour": {
       "version": 1,
-      "model": "/tours/bano-1-v1.glb",
-      "preview": "/tours/bano-1-v1-preview.png",
+      "model": "/tours/bano-1-v2.glb",
+      "preview": "/tours/bano-1-v2-preview.png",
       "quality": "auto",
       "spawn": {
         "position": [
-          0.78,
-          1.6,
-          2.2199999999999998
+          0.76,
+          1.55,
+          2.2
         ],
         "yaw": 0,
-        "pitch": -0.16
+        "pitch": -0.3
       },
       "speed": 0.65,
       "ambient": 0.9,
@@ -770,9 +770,9 @@
       "colliders": [
         {
           "position": [
-            0.24,
+            0.29,
             0.5,
-            1
+            0.9
           ],
           "size": [
             0.48,
@@ -782,7 +782,7 @@
         },
         {
           "position": [
-            1.3699999999999999,
+            1.32,
             0.4,
             0.45
           ],
@@ -794,13 +794,13 @@
         },
         {
           "position": [
-            1.42,
-            0.28,
-            1.15
+            1.37,
+            0.25,
+            1.12
           ],
           "size": [
-            0.52,
-            0.56,
+            0.55,
+            0.5,
             0.4
           ]
         }
@@ -809,18 +809,18 @@
         {
           "label": "Entrada",
           "position": [
-            0.78,
-            1.6,
-            2.2199999999999998
+            0.76,
+            1.55,
+            2.2
           ],
           "yaw": 0,
-          "pitch": -0.16
+          "pitch": -0.3
         },
         {
           "label": "Ducha",
           "position": [
-            0.85,
-            1.6,
+            1.16,
+            1.55,
             1.95
           ],
           "yaw": -1.57,
