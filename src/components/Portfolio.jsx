@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import rawPosts from "../content/posts.json";
 import s from "./Portfolio.module.css";
 import { services, matchesService, postCategories } from "../services";
 import { ContactAction } from "./ProtectedContact";
+
+const VirtualTour = lazy(() => import("../features/virtual-tour/VirtualTour"));
 
 function SimilarWorkContact({ post }) {
   const details = [...postCategories(post), post.location].filter(Boolean).join(" · ");
@@ -108,6 +110,9 @@ function ProjectDialog({ post, onClose }) {
     back = useRef(null),
     lastPhoto = useRef(null);
   const [active, setActive] = useState(null);
+  const [tourOpen, setTourOpen] = useState(false);
+  const tourButton = useRef(null);
+  const closeTour = () => {setTourOpen(false); requestAnimationFrame(() => tourButton.current?.focus());};
   useEffect(() => {
     const el = ref.current,
       overflow = document.body.style.overflow;
@@ -158,7 +163,8 @@ function ProjectDialog({ post, onClose }) {
   }
   function cancel(event) {
     event.preventDefault();
-    if (active !== null) setActive(null);
+    if (tourOpen) closeTour();
+    else if (active !== null) setActive(null);
     else onClose();
   }
   const image = active === null ? null : post.images[active],
@@ -204,7 +210,7 @@ function ProjectDialog({ post, onClose }) {
           <IconButton icon="close" label="Cerrar trabajo" onClick={onClose} />
         </div>
       </header>
-      {image ? (
+      {tourOpen ? <Suspense fallback={<p role="status">Preparando recorrido…</p>}><VirtualTour config={post.virtualTour} onClose={closeTour}/></Suspense> : image ? (
         <div className={s.viewer}>
           <div
             className={s.imageFrame}
@@ -266,6 +272,7 @@ function ProjectDialog({ post, onClose }) {
           <BeforeAfter repair={post.type === "repair"} images={post.images} onOpen={openPhoto} />
           {caption && <p className={s.description}>{caption}</p>}
           <SimilarWorkContact post={post} />
+          {post.virtualTour && <section className="tour-entry" aria-label="Recorrido virtual"><p>Explore este ambiente en tres dimensiones.</p><button ref={tourButton} onClick={() => setTourOpen(true)}>Recorrer en 3D</button></section>}
           {(post.type === "repair" ? ["Resultado", "Problema", "Intervenci\u00f3n"] : ["Antes", "Despu\u00e9s", "Durante", "Fotos"]).map((stage) => {
             const group = post.images.filter(
                 (im) => (im.stage || "Fotos") === stage,

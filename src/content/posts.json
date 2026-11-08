@@ -104,7 +104,170 @@
       "Electricidad",
       "Revestimiento"
     ],
-    "updatedAt": "2026-11-06T04:13:32.993Z"
+    "updatedAt": "2026-11-06T04:13:32.993Z",
+    "virtualTour": {
+      "version": 1,
+      "model": "/tours/bano-amezaga-v1.glb",
+      "quality": "auto",
+      "spawn": {
+        "position": [
+          0.15,
+          1.6,
+          0.65
+        ],
+        "yaw": 0.7,
+        "pitch": -0.18
+      },
+      "speed": 0.65,
+      "ambient": 1.1,
+      "bounds": {
+        "min": [
+          -0.57,
+          -0.7
+        ],
+        "max": [
+          0.62,
+          0.7
+        ]
+      },
+      "views": [
+        {
+          "label": "Entrada",
+          "position": [
+            0.15,
+            1.6,
+            0.65
+          ],
+          "yaw": 0.7,
+          "pitch": -0.18
+        },
+        {
+          "label": "Ducha",
+          "position": [
+            -0.15,
+            1.6,
+            -0.3
+          ],
+          "yaw": 0.8,
+          "pitch": -0.05
+        }
+      ],
+      "colliders": [
+        {
+          "position": [
+            -0.77,
+            1.1,
+            0
+          ],
+          "size": [
+            0.08,
+            2.2,
+            1.9
+          ]
+        },
+        {
+          "position": [
+            0.8,
+            1.1,
+            0.3
+          ],
+          "size": [
+            0.08,
+            2.2,
+            1.3
+          ]
+        },
+        {
+          "position": [
+            -0.23,
+            1.1,
+            -0.86
+          ],
+          "size": [
+            1.2,
+            2.2,
+            0.08
+          ]
+        },
+        {
+          "position": [
+            -0.55,
+            0.5,
+            0.11
+          ],
+          "size": [
+            0.48,
+            1,
+            0.52
+          ]
+        },
+        {
+          "position": [
+            0.47,
+            0.35,
+            0.13
+          ],
+          "size": [
+            0.65,
+            0.7,
+            0.38
+          ]
+        },
+        {
+          "position": [
+            0.4,
+            1.1,
+            -0.6
+          ],
+          "size": [
+            0.08,
+            2.2,
+            0.65
+          ]
+        }
+      ],
+      "lights": [
+        {
+          "position": [
+            -0.06,
+            2.15,
+            -0.63
+          ],
+          "intensity": 0.6
+        },
+        {
+          "position": [
+            -0.06,
+            2.15,
+            -0.05
+          ],
+          "intensity": 0.6
+        },
+        {
+          "position": [
+            -0.06,
+            2.15,
+            0.53
+          ],
+          "intensity": 0.6
+        }
+      ],
+      "mirrors": [
+        {
+          "mesh": "Conjunto_lavabo_y_espejo_sweethome3d_window_mirror_Espejo_3236_199",
+          "position": [
+            -0.77,
+            1.5,
+            0.11
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "121ad32d-32d0-4bc1-acaa-eeee4080c1bf",
