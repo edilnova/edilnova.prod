@@ -466,7 +466,118 @@
       "Reformas",
       "Electricidad",
       "Revestimiento"
-    ]
+    ],
+    "virtualTour": {
+      "version": 1,
+      "model": "/tours/bano-2-v1.glb",
+      "preview": "/tours/bano-2-v1-preview.png",
+      "quality": "auto",
+      "spawn": {
+        "position": [
+          0.78,
+          1.6,
+          2.3200000000000003
+        ],
+        "yaw": 0,
+        "pitch": -0.16
+      },
+      "speed": 0.65,
+      "ambient": 0.9,
+      "bounds": {
+        "min": [
+          0.25,
+          0.25
+        ],
+        "max": [
+          1.35,
+          2.35
+        ]
+      },
+      "colliders": [
+        {
+          "position": [
+            0.24,
+            0.5,
+            1.6
+          ],
+          "size": [
+            0.48,
+            1,
+            0.62
+          ]
+        },
+        {
+          "position": [
+            1.27,
+            0.4,
+            2.15
+          ],
+          "size": [
+            0.66,
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "position": [
+            1.32,
+            0.28,
+            1.45
+          ],
+          "size": [
+            0.52,
+            0.56,
+            0.4
+          ]
+        },
+        {
+          "position": [
+            0.8,
+            1,
+            0.82
+          ],
+          "size": [
+            1.6,
+            2.0,
+            0.05
+          ]
+        }
+      ],
+      "views": [
+        {
+          "label": "Entrada",
+          "position": [
+            0.78,
+            1.6,
+            2.3200000000000003
+          ],
+          "yaw": 0,
+          "pitch": -0.16
+        },
+        {
+          "label": "Ducha",
+          "position": [
+            0.8,
+            1.6,
+            0.48
+          ],
+          "yaw": -0.8,
+          "pitch": -0.12,
+          "description": "Reconstrucción aproximada a partir de fotografías."
+        }
+      ],
+      "lights": [
+        {
+          "position": [
+            0.8,
+            2.4,
+            1.3
+          ],
+          "intensity": 0.6
+        }
+      ],
+      "mirrors": []
+    }
   },
   {
     "id": "8794dcd5-8289-4121-a3ad-0f979b50dab5",
@@ -629,7 +740,106 @@
       "Reformas",
       "Electricidad",
       "Revestimiento"
-    ]
+    ],
+    "virtualTour": {
+      "version": 1,
+      "model": "/tours/bano-1-v1.glb",
+      "preview": "/tours/bano-1-v1-preview.png",
+      "quality": "auto",
+      "spawn": {
+        "position": [
+          0.78,
+          1.6,
+          2.2199999999999998
+        ],
+        "yaw": 0,
+        "pitch": -0.16
+      },
+      "speed": 0.65,
+      "ambient": 0.9,
+      "bounds": {
+        "min": [
+          0.25,
+          0.25
+        ],
+        "max": [
+          1.45,
+          2.25
+        ]
+      },
+      "colliders": [
+        {
+          "position": [
+            0.24,
+            0.5,
+            1
+          ],
+          "size": [
+            0.48,
+            1,
+            0.62
+          ]
+        },
+        {
+          "position": [
+            1.3699999999999999,
+            0.4,
+            0.45
+          ],
+          "size": [
+            0.66,
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "position": [
+            1.42,
+            0.28,
+            1.15
+          ],
+          "size": [
+            0.52,
+            0.56,
+            0.4
+          ]
+        }
+      ],
+      "views": [
+        {
+          "label": "Entrada",
+          "position": [
+            0.78,
+            1.6,
+            2.2199999999999998
+          ],
+          "yaw": 0,
+          "pitch": -0.16
+        },
+        {
+          "label": "Ducha",
+          "position": [
+            0.85,
+            1.6,
+            1.95
+          ],
+          "yaw": -1.57,
+          "pitch": -0.12,
+          "description": "Reconstrucción aproximada a partir de fotografías."
+        }
+      ],
+      "lights": [
+        {
+          "position": [
+            0.85,
+            2.4,
+            1.25
+          ],
+          "intensity": 0.6
+        }
+      ],
+      "mirrors": []
+    }
   },
   {
     "id": "5a5f3a76-748c-4ca5-a7af-f438e415ffc5",
