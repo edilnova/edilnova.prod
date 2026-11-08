@@ -469,8 +469,8 @@
     ],
     "virtualTour": {
       "version": 1,
-      "model": "/tours/bano-2-v2.glb",
-      "preview": "/tours/bano-2-v2-preview.png",
+      "model": "/tours/bano-2-v3.glb",
+      "preview": "/tours/bano-2-v3-preview.png",
       "quality": "auto",
       "spawn": {
         "position": [
@@ -743,8 +743,8 @@
     ],
     "virtualTour": {
       "version": 1,
-      "model": "/tours/bano-1-v2.glb",
-      "preview": "/tours/bano-1-v2-preview.png",
+      "model": "/tours/bano-1-v3.glb",
+      "preview": "/tours/bano-1-v3-preview.png",
       "quality": "auto",
       "spawn": {
         "position": [

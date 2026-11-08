@@ -46,7 +46,7 @@ test('mobile controls and loading failure preserve the exit',async({page})=>{
 test('mobile real scene fits viewport',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('http://localhost:5178');await page.getByRole('button',{name:'Ver trabajo: Remodelación de baño en La Comercial',exact:true}).click();await page.getByRole('button',{name:'Recorrer en 3D',exact:true}).click();await expect(page.locator('.tour-message')).toHaveCount(0,{timeout:60000});await page.waitForTimeout(1500);await expect(page.getByRole('button',{name:'Salir del recorrido'})).toBeInViewport();await expect(page.getByRole('button',{name:'Avanzar',exact:true})).toBeInViewport();await page.screenshot({path:'test-results/tour-mobile.png'});
 });
-for (const [title,model] of [['Remodelación de baño','bano-1-v2'],['Remodelación de baño 2','bano-2-v2']]) {
+for (const [title,model] of [['Remodelación de baño','bano-1-v3'],['Remodelación de baño 2','bano-2-v3']]) {
  test(`integrated bathroom: ${title}`,async({page})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto('http://localhost:5178');
