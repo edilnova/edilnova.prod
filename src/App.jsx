@@ -1,3 +1,4 @@
+import Warranty from "./components/Warranty";
 import BackToTop from "./components/BackToTop";
 import React, { useState } from "react";
 import {
@@ -32,6 +33,7 @@ export default function App() {
           type={workType}
           onTypeChange={setWorkType}
         />
+        <Warranty />
         <Contact />
       </main>
       <Footer />

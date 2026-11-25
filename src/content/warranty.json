@@ -1,0 +1,295 @@
+[
+  {
+    "title": "Nuestro compromiso con la calidad",
+    "blocks": [
+      {
+        "text": "En EDILNOVA – Soluciones Edilicias Integrales, respaldamos nuestros trabajos con garantías escritas de hasta 10 años, según el tipo de servicio contratado."
+      },
+      {
+        "text": "Nuestro compromiso no termina con la entrega del trabajo. Buscamos brindar soluciones confiables, duraderas y ejecutadas con responsabilidad, ofreciendo tranquilidad y respaldo a nuestros clientes."
+      },
+      {
+        "text": "Cada trabajo contará con un certificado de garantía individual, asociado a su número de cotización, en el que se detallarán los servicios cubiertos y sus correspondientes plazos de garantía."
+      }
+    ]
+  },
+  {
+    "title": "Plazos de garantía por servicio",
+    "blocks": []
+  },
+  {
+    "title": "Sanitaria",
+    "blocks": [
+      {
+        "items": [
+          "Instalación nueva de cañerías de abastecimiento: 10 años.",
+          "Instalación nueva de cañerías de desagüe: 10 años.",
+          "Sustitución integral de bajadas sanitarias: 10 años.",
+          "Reparación parcial de cañerías: 1 año.",
+          "Reparación de cañerías de plomo: 3 meses.",
+          "Instalación de inodoros y bidés: 1 año.",
+          "Instalación de lavatorios: 1 año.",
+          "Instalación de griferías y monocomandos: 6 meses.",
+          "Instalación de cisternas: 6 meses.",
+          "Reparación de cisternas: 2 meses.",
+          "Reparación de griferías: 2 meses.",
+          "Sustitución de conexiones flexibles: 3 meses.",
+          "Sustitución de llaves de paso: 6 meses.",
+          "Instalación de interceptores de grasa: 1 año.",
+          "Sustitución de sifones: 3 meses.",
+          "Sellados sanitarios con silicona: 3 meses.",
+          "Restauración integral de tanques de agua: 2 años.",
+          "Desobstrucción de cañerías: 7 días, ante la reincidencia de la misma obstrucción atribuible a la ejecución del servicio."
+        ]
+      },
+      {
+        "text": "Los servicios de diagnóstico, detección de pérdidas y limpieza de interceptores de grasa no cuentan con garantía comercial de duración, sin perjuicio de la responsabilidad por la correcta ejecución del servicio."
+      }
+    ]
+  },
+  {
+    "title": "Electricidad",
+    "blocks": [
+      {
+        "items": [
+          "Instalaciones eléctricas completamente nuevas: 1 año.",
+          "Instalación y renovación integral de tableros eléctricos: 1 año.",
+          "Instalación de nuevas líneas eléctricas: 1 año.",
+          "Ampliación de instalaciones existentes: 6 meses.",
+          "Reparaciones eléctricas generales: 3 meses.",
+          "Instalación de luminarias: 3 meses.",
+          "Instalación y sustitución de tomacorrientes: 3 meses.",
+          "Instalación y sustitución de interruptores: 3 meses.",
+          "Sustitución de llaves térmicas y diferenciales: 3 meses.",
+          "Instalación de sensores y temporizadores: 3 meses.",
+          "Reparación de conexiones eléctricas: 3 meses."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Pintura",
+    "blocks": [
+      {
+        "items": [
+          "Pintura de interiores: 1 año.",
+          "Pintura de exteriores y fachadas: 2 años.",
+          "Pintura de cielorrasos: 1 año.",
+          "Pintura de rejas y portones: 1 año.",
+          "Pintura de puertas y ventanas de madera: 1 año.",
+          "Pintura de aberturas metálicas: 1 año.",
+          "Aplicación de barnices sobre madera: 6 meses.",
+          "Tratamientos y aplicación de pintura antihongos: 3 meses.",
+          "Retoques puntuales de pintura: 3 meses."
+        ]
+      },
+      {
+        "text": "La garantía de los tratamientos antihongos comprende la correcta ejecución del servicio y no cubre la reaparición de hongos ocasionada por condensación, ventilación insuficiente o humedades ajenas a la intervención."
+      }
+    ]
+  },
+  {
+    "title": "Impermeabilización",
+    "blocks": [
+      {
+        "items": [
+          "Impermeabilización integral con membrana asfáltica: 5 años.",
+          "Impermeabilización integral con membrana líquida: 2 años.",
+          "Impermeabilización integral de baños: 2 años.",
+          "Impermeabilización de terrazas y balcones: 2 años.",
+          "Impermeabilización integral de pretiles: 2 años.",
+          "Reparación puntual de filtraciones: 6 meses.",
+          "Reparación de membranas existentes: 6 meses.",
+          "Sellado perimetral de aberturas existentes: 3 meses.",
+          "Sellado de juntas y fisuras: 6 meses."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Albañilería y revestimientos",
+    "blocks": [
+      {
+        "items": [
+          "Colocación de cerámicas: 2 años.",
+          "Colocación de porcelanato: 2 años.",
+          "Colocación de revestimientos de PVC: 2 años.",
+          "Construcción de muros y tabiques no estructurales: 2 años.",
+          "Ejecución de revoques nuevos: 2 años.",
+          "Ejecución de contrapisos y carpetas: 2 años.",
+          "Colocación de zócalos: 1 año.",
+          "Reparaciones menores de albañilería: 6 meses.",
+          "Reparación de fisuras superficiales: 3 meses.",
+          "Renovación de juntas y pastinas: 6 meses."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Yeso y construcción en seco",
+    "blocks": [
+      {
+        "items": [
+          "Construcción de tabiques de yeso: 2 años.",
+          "Instalación de cielorrasos de yeso: 2 años.",
+          "Revestimiento de paredes con placas de yeso: 2 años.",
+          "Reparación de placas de yeso: 6 meses.",
+          "Reparación de cielorrasos existentes: 6 meses."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Aberturas y cerrajería",
+    "blocks": [
+      {
+        "items": [
+          "Instalación de ventanas nuevas: 2 años.",
+          "Instalación de puertas nuevas: 2 años.",
+          "Instalación de cerraduras: 6 meses.",
+          "Reparación de cerraduras: 3 meses.",
+          "Regulación de puertas y ventanas: 3 meses.",
+          "Sustitución de bisagras y herrajes: 3 meses.",
+          "Reparación de persianas: 3 meses.",
+          "Reparaciones menores de carpintería: 3 meses."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Mantenimiento general y terminaciones",
+    "blocks": [
+      {
+        "items": [
+          "Lustrado profesional de pisos de parquet: 3 meses.",
+          "Reencolado puntual de tablillas de parquet: 6 meses.",
+          "Instalación de estantes: 6 meses.",
+          "Instalación de accesorios de baño: 6 meses.",
+          "Instalación de soportes para televisores: 6 meses."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "¿Qué cubre nuestra garantía?",
+    "blocks": [
+      {
+        "text": "La garantía comprende los defectos atribuibles a la ejecución de los trabajos realizados por EDILNOVA, dentro del alcance del servicio contratado."
+      },
+      {
+        "text": "Cuando se compruebe que una falla está comprendida dentro de la garantía, EDILNOVA realizará las reparaciones necesarias sin costo adicional para el cliente."
+      }
+    ]
+  },
+  {
+    "title": "Inicio y vigencia de la garantía",
+    "blocks": [
+      {
+        "text": "Los plazos de garantía comienzan a regir a partir de la fecha efectiva de finalización y entrega del trabajo."
+      },
+      {
+        "text": "Cuando una intervención comprenda diferentes servicios, cada uno contará con su correspondiente plazo de cobertura, según lo establecido en el certificado individual."
+      }
+    ]
+  },
+  {
+    "title": "Certificado de garantía",
+    "blocks": [
+      {
+        "text": "EDILNOVA entregará un certificado de garantía individual que incluirá:"
+      },
+      {
+        "items": [
+          "Número de cotización y certificado.",
+          "Identificación del cliente y ubicación del trabajo.",
+          "Descripción de los servicios realizados.",
+          "Plazos de garantía correspondientes a cada intervención.",
+          "Fecha de inicio y vencimiento de la cobertura.",
+          "Condiciones particulares aplicables.",
+          "Identificación y datos de contacto de EDILNOVA."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Condiciones y exclusiones",
+    "blocks": [
+      {
+        "text": "La garantía comercial no cubre fallas o daños originados por:"
+      },
+      {
+        "items": [
+          "Uso inadecuado de las instalaciones o elementos intervenidos.",
+          "Falta de mantenimiento adecuado.",
+          "Desgaste natural derivado del uso habitual.",
+          "Modificaciones o intervenciones posteriores realizadas por terceros que afecten el trabajo ejecutado.",
+          "Humedades o filtraciones provenientes de sectores ajenos a la intervención.",
+          "Movimientos estructurales no atribuibles al trabajo realizado.",
+          "Deficiencias en instalaciones preexistentes que no hayan sido intervenidas.",
+          "Golpes, accidentes, fenómenos naturales u otros acontecimientos externos no atribuibles a EDILNOVA.",
+          "Utilización de productos de limpieza o sustancias incompatibles con los materiales instalados."
+        ]
+      },
+      {
+        "text": "Estas exclusiones serán aplicables únicamente cuando exista una relación causal entre dichas circunstancias y la falla reclamada."
+      }
+    ]
+  },
+  {
+    "title": "Garantía de materiales y productos",
+    "blocks": [
+      {
+        "text": "Los materiales, equipos, artefactos y componentes instalados podrán contar adicionalmente con las garantías otorgadas por sus respectivos fabricantes o proveedores."
+      },
+      {
+        "text": "La garantía de ejecución e instalación otorgada por EDILNOVA es independiente de dichas garantías, sin perjuicio de las responsabilidades que legalmente correspondan a nuestra empresa."
+      },
+      {
+        "text": "Cuando los materiales sean suministrados por el cliente, EDILNOVA responderá por la correcta ejecución del trabajo, sin perjuicio de las responsabilidades legales aplicables."
+      }
+    ]
+  },
+  {
+    "title": "¿Cómo solicitar asistencia por garantía?",
+    "blocks": [
+      {
+        "text": "El cliente podrá solicitar asistencia comunicándose a través de nuestros canales oficiales, indicando el número de cotización o certificado de garantía y describiendo el inconveniente detectado."
+      },
+      {
+        "text": "EDILNOVA coordinará una inspección técnica para determinar el origen de la falla y proceder conforme a la cobertura correspondiente."
+      },
+      {
+        "text": "La solicitud podrá realizarse mediante:"
+      },
+      {
+        "items": [
+          "WhatsApp: {phone}.",
+          "Correo electrónico: {email}.",
+          "Sitio web: www.edilnova.uy."
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Servicios especiales",
+    "blocks": [
+      {
+        "text": "Los trabajos que no estén expresamente contemplados en esta política podrán contar con garantías específicas, determinadas según sus características técnicas, materiales utilizados y condiciones particulares de ejecución."
+      },
+      {
+        "text": "Estas condiciones serán informadas al cliente y quedarán establecidas en la documentación correspondiente."
+      }
+    ]
+  },
+  {
+    "title": "Alcance legal y actualización de la política",
+    "blocks": [
+      {
+        "text": "Los plazos establecidos en esta política corresponden a las garantías comerciales ofrecidas por EDILNOVA y no limitan, sustituyen ni excluyen los derechos y garantías reconocidos por la legislación vigente de la República Oriental del Uruguay."
+      },
+      {
+        "text": "EDILNOVA podrá actualizar su política de garantías para futuras contrataciones, respetando en todos los casos las condiciones previamente comprometidas con sus clientes."
+      }
+    ]
+  }
+]

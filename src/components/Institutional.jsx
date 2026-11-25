@@ -35,6 +35,7 @@ export function Header() {
       <nav aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
         <a href="#trabajos">Trabajos</a>
+        <a href="#garantia">Garantía</a>
         <a href="#contacto">Contacto</a>
       </nav>
       <ContactAction
@@ -122,6 +123,7 @@ export function Footer() {
         <Brand />
         <p>Jacinto Vera - Montevideo, Uruguay</p>
         <p>RUT: 221134100013</p>
+        <a href="#garantia">Política de garantía</a>
         <small>© {new Date().getFullYear()} EDILNOVA.</small>
         <ContactAction
           kind="developer"
