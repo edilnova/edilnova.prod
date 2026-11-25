@@ -273,6 +273,28 @@ function ProjectDialog({ post, onClose }) {
           <BeforeAfter repair={post.type === "repair"} images={post.images} onOpen={openPhoto} />
           {caption && <p className={s.description}>{caption}</p>}
           <SimilarWorkContact post={post} />
+          {post.videos?.length > 0 && (
+            <section className={s.stage} aria-label="Videos del trabajo">
+              <h3>Videos</h3>
+              <div className={s.videoGallery}>
+                {post.videos.map((video, index) => (
+                  <figure key={video.src}>
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={post.images[0]?.src}
+                      aria-label={`Video ${index + 1} de ${post.title}`}
+                    >
+                      <source src={video.src} type={video.type} />
+                      Su navegador no permite reproducir este video. <a href={video.src}>Abrir video</a>
+                    </video>
+                    <figcaption>{post.type === "repair" ? repairStages[video.stage] || video.stage : video.stage}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
           {(post.type === "repair" ? ["Resultado", "Problema", "Intervenci\u00f3n"] : ["Antes", "Despu\u00e9s", "Durante", "Fotos"]).map((stage) => {
             const group = post.images.filter(
                 (im) => (im.stage || "Fotos") === stage,
@@ -386,6 +408,7 @@ export default function Portfolio({ category, onCategoryChange, type, onTypeChan
                 <span className={s.photoCount}>
                   <Icon name="expand" />
                   {p.images.length}
+                  {p.videos?.length > 0 && <span className={s.videoCount}> · ▶ {p.videos.length}<span className={s.srOnly}> videos</span></span>}
                 </span>
               </button>
               <div className={s.cardBody}>

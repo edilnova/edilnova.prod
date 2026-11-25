@@ -1,5 +1,119 @@
 [
   {
+    "id": "568a459b-3ea2-4bfc-818c-22ff76c6dbe3",
+    "submissionId": "91e7f48f22e0ff4d160491730bb830cf",
+    "type": "repair",
+    "title": "Trabajo de pintura en La Blanqueada",
+    "category": "Mantenimiento edilicio",
+    "categories": [
+      "Mantenimiento edilicio",
+      "Pintura"
+    ],
+    "location": "La Blanqueada",
+    "date": "2026-11-24",
+    "caption": "",
+    "images": [
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/880e3de3-7795-4821-9811-5b7b1f8a8249-0.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Problema 1",
+        "stage": "Problema"
+      },
+      {
+        "width": 1800,
+        "height": 2400,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-1.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Resultado 2",
+        "stage": "Resultado"
+      },
+      {
+        "width": 2048,
+        "height": 1536,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/880e3de3-7795-4821-9811-5b7b1f8a8249-2.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 3",
+        "stage": "Intervención"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/880e3de3-7795-4821-9811-5b7b1f8a8249-3.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 4",
+        "stage": "Intervención"
+      },
+      {
+        "width": 2048,
+        "height": 1536,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/880e3de3-7795-4821-9811-5b7b1f8a8249-4.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 5",
+        "stage": "Intervención"
+      },
+      {
+        "width": 576,
+        "height": 1024,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/880e3de3-7795-4821-9811-5b7b1f8a8249-5.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 6",
+        "stage": "Intervención"
+      },
+      {
+        "width": 1528,
+        "height": 2015,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-6.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 7",
+        "stage": "Intervención"
+      },
+      {
+        "width": 2048,
+        "height": 1302,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-7.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 8",
+        "stage": "Intervención"
+      },
+      {
+        "width": 2400,
+        "height": 1780,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-8.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 9",
+        "stage": "Intervención"
+      },
+      {
+        "width": 2400,
+        "height": 1800,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-9.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 10",
+        "stage": "Intervención"
+      },
+      {
+        "width": 2400,
+        "height": 1800,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-10.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 11",
+        "stage": "Intervención"
+      },
+      {
+        "width": 1365,
+        "height": 1852,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7fe1a45c-3e9f-4d6b-89cb-a74e5c7bd2e6-11.webp",
+        "alt": "Trabajo de pintura en La Blanqueada — Intervención 12",
+        "stage": "Intervención"
+      }
+    ],
+    "videos": [],
+    "updatedAt": "2026-11-25T15:57:58.612Z"
+  },
+  {
     "id": "1d540143-75d4-4b5d-a082-d386ca7e76aa",
     "submissionId": "6fd1397be33fcfc67984d7f5b2f317bc",
     "type": "remodel",
