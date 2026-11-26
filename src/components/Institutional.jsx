@@ -124,7 +124,7 @@ export function Footer() {
         <Brand />
         <p>Jacinto Vera - Montevideo, Uruguay</p>
         <p>RUT: 221134100013</p>
-        <a href="/garantia">Política de garantía</a>
+        <a className={s.footerWarranty} href="/garantia">Política de garantía</a>
         <small>© {new Date().getFullYear()} EDILNOVA.</small>
         <ContactAction
           kind="developer"
