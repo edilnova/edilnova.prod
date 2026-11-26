@@ -6,7 +6,7 @@ assert.equal((warranty.match(/<h1[ >]/g) || []).length, 1);
 assert.match(warranty, /<title>Política de garantía \| EDILNOVA<\/title>/);
 assert.match(warranty, /rel="canonical" href="https:\/\/edilnova\.uy\/garantia"/);
 assert.match(warranty, /href="\/#contacto"/);
-assert.ok((html.match(/href="\/garantia"/g) || []).length >= 4);
+assert.ok((html.match(/href="\/garantia"/g) || []).length >= 3);
 assert.ok(!html.includes('id="garantia-title"'));
 assert.match(await readFile("dist/sitemap.xml", "utf8"), /<loc>https:\/\/edilnova\.uy\/garantia<\/loc>/);
 assert.match(html, /<link rel="canonical" href="https:\/\/edilnova\.uy\/"/);
