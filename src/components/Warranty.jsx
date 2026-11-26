@@ -30,11 +30,6 @@ export default function Warranty() {
           <h3>{policy[0].title}</h3>
           <Blocks blocks={policy[0].blocks} />
         </div>
-        <aside className={s.badge} aria-label="Garantías escritas según el servicio contratado">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4 7 11v12c0 11 17 21 17 21s17-10 17-21V11L24 4Z" stroke="currentColor" strokeWidth="2"/><path d="m16 24 6 6 11-13" stroke="currentColor" strokeWidth="2"/></svg>
-          <span>Hasta <strong>10 años</strong></span>
-          <p>Garantía escrita según el servicio contratado y su certificado individual.</p>
-        </aside>
       </div>
       <h3 className={s.groupTitle}>{policy[1].title}</h3>
       <div className={s.services}>{services.map(section => <details key={section.title} className={s.detail}>
