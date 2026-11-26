@@ -1,14 +1,20 @@
 import assert from "node:assert/strict";
 import { readFile, readdir, access } from "node:fs/promises";
 const html = await readFile("dist/index.html", "utf8");
-const warranty = await readFile("dist/garantia.html", "utf8");
+const warranty = await readFile("dist/garantias.html", "utf8");
 assert.equal((warranty.match(/<h1[ >]/g) || []).length, 1);
 assert.match(warranty, /<title>Política de garantía \| EDILNOVA<\/title>/);
-assert.match(warranty, /rel="canonical" href="https:\/\/edilnova\.uy\/garantia"/);
+assert.match(
+  warranty,
+  /rel="canonical" href="https:\/\/edilnova\.uy\/garantias"/,
+);
 assert.match(warranty, /href="\/#contacto"/);
-assert.ok((html.match(/href="\/garantia"/g) || []).length >= 3);
+assert.ok((html.match(/href="\/garantias"/g) || []).length >= 3);
 assert.ok(!html.includes('id="garantia-title"'));
-assert.match(await readFile("dist/sitemap.xml", "utf8"), /<loc>https:\/\/edilnova\.uy\/garantia<\/loc>/);
+assert.match(
+  await readFile("dist/sitemap.xml", "utf8"),
+  /<loc>https:\/\/edilnova\.uy\/garantias<\/loc>/,
+);
 assert.match(html, /<link rel="canonical" href="https:\/\/edilnova\.uy\/"/);
 assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
 assert.match(html, /Cotizaciones|COTIZACIONES/);

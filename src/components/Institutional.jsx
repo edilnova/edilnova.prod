@@ -35,7 +35,9 @@ export function Header({ warrantyPage = false }) {
       <nav aria-label="Navegación principal">
         <a href="/#servicios">Servicios</a>
         <a href="/#trabajos">Trabajos</a>
-        <a href="/garantia" aria-current={warrantyPage ? "page" : undefined}>Garantía</a>
+        <a href="/garantias" aria-current={warrantyPage ? "page" : undefined}>
+          Garantía
+        </a>
         <a href="/#contacto">Contacto</a>
       </nav>
       <ContactAction
@@ -110,7 +112,11 @@ export function Contact() {
         <div className={s.actions}>
           <ContactAction className="btn">Escribir por WhatsApp ↗</ContactAction>
         </div>
-        <p><a className={s.textLink} href="/garantia">Consultar cobertura y solicitar asistencia por garantía ↗</a></p>
+        <p>
+          <a className={s.textLink} href="/garantias">
+            Consultar cobertura y solicitar asistencia por garantía ↗
+          </a>
+        </p>
         <ContactDetails />
         <PaymentMethods />
       </div>

@@ -28,7 +28,17 @@ export default function RepairConsultation() {
           >
             Solicitar cotización sin cargo ↗
           </ContactAction>
-          <p><a href="/garantia" style={{textDecoration: "underline", textUnderlineOffset: "4px"}}>Conozca los plazos y condiciones de garantía ↗</a></p>
+          <p>
+            <a
+              href="/garantias"
+              style={{
+                textDecoration: "underline",
+                textUnderlineOffset: "4px",
+              }}
+            >
+              Conozca los plazos y condiciones de garantía ↗
+            </a>
+          </p>
         </div>
         <div className={s.scope}>
           <h3>Acompañamiento desde la primera idea.</h3>
