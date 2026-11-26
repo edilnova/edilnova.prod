@@ -22,10 +22,11 @@ export default function Warranty() {
   const conditions = policy.slice(10);
   return <section id="garantia" className={s.section} aria-labelledby="garantia-title">
     <div className="wrap">
+      <nav aria-label="Ruta de navegación" className={s.breadcrumb}><a href="/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Garantía</span></nav>
       <div className={s.intro}>
         <div>
           <p className="eyebrow">RESPALDO A CADA TRABAJO</p>
-          <h2 id="garantia-title">Política de <em>garantía.</em></h2>
+          <h1 id="garantia-title">Política de <em>garantía.</em></h1>
           <h3>{policy[0].title}</h3>
           <Blocks blocks={policy[0].blocks} />
         </div>

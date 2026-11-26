@@ -11,7 +11,8 @@ import {
 import Portfolio from "./components/Portfolio";
 import RepairConsultation from "./components/RepairConsultation";
 import Repairs from "./components/Repairs";
-export default function App() {
+export default function App({ path = typeof window === "undefined" ? "/" : window.location.pathname }) {
+  const warrantyPage = /^\/garantia(?:\/|\.html)?$/.test(path);
   const [category, setCategory] = useState("Todos");
   const [workType, setWorkType] = useState("all");
   function selectCategory(value) {
@@ -20,8 +21,9 @@ export default function App() {
   }
   return (
     <>
-      <Header />
+      <Header warrantyPage={warrantyPage} />
       <main id="contenido" tabIndex={-1}>
+        {warrantyPage ? <Warranty /> : <>
         <Hero />
         <Services onSelect={selectCategory} />
         <Repairs onViewRepairs={() => { setCategory("Todos"); setWorkType("repair"); }} />
@@ -33,8 +35,8 @@ export default function App() {
           type={workType}
           onTypeChange={setWorkType}
         />
-        <Warranty />
         <Contact />
+        </>}
       </main>
       <Footer />
       <BackToTop />

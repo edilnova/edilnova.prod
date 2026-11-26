@@ -26,17 +26,17 @@ function Brand() {
     </span>
   );
 }
-export function Header() {
+export function Header({ warrantyPage = false }) {
   return (
     <header className={s.nav}>
-      <a href="#inicio" aria-label="EDILNOVA, inicio">
+      <a href="/#inicio" aria-label="EDILNOVA, inicio">
         <Brand />
       </a>
       <nav aria-label="Navegación principal">
-        <a href="#servicios">Servicios</a>
-        <a href="#trabajos">Trabajos</a>
-        <a href="#garantia">Garantía</a>
-        <a href="#contacto">Contacto</a>
+        <a href="/#servicios">Servicios</a>
+        <a href="/#trabajos">Trabajos</a>
+        <a href="/garantia" aria-current={warrantyPage ? "page" : undefined}>Garantía</a>
+        <a href="/#contacto">Contacto</a>
       </nav>
       <ContactAction
         className={"btn " + s.headerContact}
@@ -77,7 +77,7 @@ export function Services({ onSelect }) {
         <div className={s.cards}>
           {services.map((service) => (
             <a
-              href="#trabajos"
+              href="/#trabajos"
               key={service.name}
               onClick={() => onSelect(service.name)}
               className={s.service}
@@ -110,6 +110,7 @@ export function Contact() {
         <div className={s.actions}>
           <ContactAction className="btn">Escribir por WhatsApp ↗</ContactAction>
         </div>
+        <p><a className={s.textLink} href="/garantia">Consultar cobertura y solicitar asistencia por garantía ↗</a></p>
         <ContactDetails />
         <PaymentMethods />
       </div>
@@ -123,7 +124,7 @@ export function Footer() {
         <Brand />
         <p>Jacinto Vera - Montevideo, Uruguay</p>
         <p>RUT: 221134100013</p>
-        <a href="#garantia">Política de garantía</a>
+        <a href="/garantia">Política de garantía</a>
         <small>© {new Date().getFullYear()} EDILNOVA.</small>
         <ContactAction
           kind="developer"
