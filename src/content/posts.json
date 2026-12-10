@@ -1,5 +1,175 @@
 [
   {
+    "id": "100f2ac6-a0ee-4633-b097-6d58f7852108",
+    "submissionId": "ddad2e1b3005b21e7b7106011aa7ac68",
+    "type": "remodel",
+    "title": "Reforma integral de cocina en La Blanqueada",
+    "category": "Sanitaria",
+    "categories": [
+      "Sanitaria",
+      "Reformas",
+      "Revestimiento",
+      "Albañilería"
+    ],
+    "location": "La Blanqueada",
+    "date": "2026-12-10",
+    "caption": "Renovamos revestimientos, sanitaria y mobiliario.",
+    "images": [
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-0.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Antes 1",
+        "stage": "Antes"
+      },
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-1.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Después 2",
+        "stage": "Después"
+      },
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-2.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 3",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-3.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 4",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-4.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 5",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-5.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 6",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-6.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 7",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-7.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 8",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-8.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 9",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-9.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 10",
+        "stage": "Durante"
+      },
+      {
+        "width": 1536,
+        "height": 2048,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/28cf85a4-a81a-4ed5-8a08-c73cfe5f433f-10.webp",
+        "alt": "Reforma integral de cocina en La Blanqueada — Durante 11",
+        "stage": "Durante"
+      }
+    ],
+    "videos": []
+  },
+  {
+    "id": "1b43f243-53af-41a0-9fc7-d6b6de63f014",
+    "submissionId": "eb6954067533464a02f38991283fff45",
+    "type": "remodel",
+    "title": "Impermeabilización de azotea en La Blanqueada",
+    "category": "Mantenimiento edilicio",
+    "categories": [
+      "Mantenimiento edilicio",
+      "Impermeabilización"
+    ],
+    "location": "La Blanqueada",
+    "date": "2026-12-08",
+    "caption": "Limpiamos la azotea al completo y aplicamos el impermeabilizante en toda la superficie.",
+    "images": [
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/d9096860-64d7-4502-9027-7474fc77427f-0.webp",
+        "alt": "Impermeabilización de azotea en La Blanqueada — Antes 1",
+        "stage": "Antes"
+      },
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/d9096860-64d7-4502-9027-7474fc77427f-1.webp",
+        "alt": "Impermeabilización de azotea en La Blanqueada — Después 2",
+        "stage": "Después"
+      },
+      {
+        "width": 2040,
+        "height": 912,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/d9096860-64d7-4502-9027-7474fc77427f-2.webp",
+        "alt": "Impermeabilización de azotea en La Blanqueada — Durante 3",
+        "stage": "Durante"
+      },
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/d9096860-64d7-4502-9027-7474fc77427f-3.webp",
+        "alt": "Impermeabilización de azotea en La Blanqueada — Durante 4",
+        "stage": "Durante"
+      },
+      {
+        "width": 1800,
+        "height": 2400,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/d9096860-64d7-4502-9027-7474fc77427f-4.webp",
+        "alt": "Impermeabilización de azotea en La Blanqueada — Durante 5",
+        "stage": "Durante"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/uploads/d9096860-64d7-4502-9027-7474fc77427f-video-0.mp4",
+        "type": "video/mp4",
+        "stage": "Después"
+      }
+    ]
+  },
+  {
     "id": "568a459b-3ea2-4bfc-818c-22ff76c6dbe3",
     "submissionId": "91e7f48f22e0ff4d160491730bb830cf",
     "type": "repair",
