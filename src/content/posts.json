@@ -1,5 +1,45 @@
 [
   {
+    "id": "cae3e704-5f1a-4ce7-a6dd-5186e8a7af1d",
+    "submissionId": "1d247885a8cbb719d069dbeebc2b454d",
+    "type": "remodel",
+    "title": "Actualización de Ventanas en Cooperativa de vivienda. La Blanqueada",
+    "category": "Reformas",
+    "categories": [
+      "Reformas"
+    ],
+    "location": "La blanqueada",
+    "date": "2026-12-10",
+    "caption": "Quitamos la ventana abatible, reemplazándola por una más moderna de guillotina simple.",
+    "images": [
+      {
+        "width": 715,
+        "height": 1600,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7d2b745c-fc28-40d5-aa9d-f8cf1c34404a-0.webp",
+        "alt": "Actualización de Ventanas en Cooperativa de vivienda. La Blanqueada — Antes 1",
+        "stage": "Antes"
+      },
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7d2b745c-fc28-40d5-aa9d-f8cf1c34404a-1.webp",
+        "alt": "Actualización de Ventanas en Cooperativa de vivienda. La Blanqueada — Después 2",
+        "stage": "Después"
+      },
+      {
+        "width": 912,
+        "height": 2040,
+        "watermark": "edilnova-v4",
+        "src": "/uploads/7d2b745c-fc28-40d5-aa9d-f8cf1c34404a-2.webp",
+        "alt": "Actualización de Ventanas en Cooperativa de vivienda. La Blanqueada — Durante 3",
+        "stage": "Durante"
+      }
+    ],
+    "videos": []
+  },
+  {
     "id": "100f2ac6-a0ee-4633-b097-6d58f7852108",
     "submissionId": "ddad2e1b3005b21e7b7106011aa7ac68",
     "type": "remodel",
