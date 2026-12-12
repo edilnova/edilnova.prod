@@ -2,7 +2,7 @@ import React, {useEffect, useState} from "react";
 import {projects, servicePages, projectTitle, projectPath, resultPhoto, locationOf} from "../pages";
 import {services} from "../services";
 import {ContactAction, ContactValue} from "./ProtectedContact";
-import {ProjectDialog} from "./Portfolio";
+import {ProjectDialog, ProjectGrid} from "./Portfolio";
 import ServiceIcon from "./ServiceIcon";
 import s from "./Pages.module.css";
 
@@ -34,7 +34,7 @@ const kitchen = projects.find(p=>/cocina/i.test(p.title))?.post;
 const featured = [tour, kitchen, projects.find(p=>/azotea/i.test(p.title))?.post].filter(Boolean);
 export const heroImage = resultPhoto(kitchen || featured[0] || {images:[]})?.src || "/images/portada-edilnova-limpia.webp";
 
-export function Proposal({base}) {
+export function HomeIntro({base}) {
   return <>
     <section id="inicio" className={s.hero}>
       <img src={heroImage} alt={kitchen ? projectTitle(kitchen) : "Obra de EDILNOVA"} fetchPriority="high"/>
@@ -45,11 +45,16 @@ export function Proposal({base}) {
         <div className={s.actions}><Quote subject="un trabajo en mi hogar">Pedir presupuesto por WhatsApp</Quote><a href="#destacados">Ver trabajos realizados</a></div>
       </div>
     </section>
-    <div className={"wrap "+s.perks}><span>Diagnóstico sin cargo</span><span>Presupuesto detallado</span><a href={base+"/garantias"}>Garantía escrita según el servicio</a></div>
+    {base && <div className={"wrap "+s.perks}><span>Diagnóstico sin cargo</span><span>Presupuesto detallado</span><a href={base+"/garantias"}>Garantía escrita según el servicio</a></div>}
     <section className={"wrap "+s.block} id="destacados">
       <p className="eyebrow">OBRAS DESTACADAS</p><h2>Del antes al <em>después</em></h2>
-      <Gallery items={featured} base={base}/>
+      <ProjectGrid items={featured} base={base} featured/>
     </section>
+  </>;
+}
+
+export function Proposal({base}) {
+  return <>
     <section id="servicios" className={"wrap "+s.block}>
       <p className="eyebrow">SERVICIOS</p><h2>¿Qué necesita resolver?</h2>
       <div className={s.services}>{services.map(item=>

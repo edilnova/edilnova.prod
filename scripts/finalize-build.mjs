@@ -28,7 +28,7 @@ try {
           .replace(/(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*"/g,(_,prefix)=>prefix+escape(page.description)+'"')
           .replace(/(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*"/g,(_,prefix)=>prefix+title+'"')
           .replace(/<link\s+rel="preload"[^>]*>/g,"");
-      } else if (base) html = html.replace("/images/portada-edilnova-limpia.webp",heroImage);
+      } else html = html.replace("/images/portada-edilnova-limpia.webp",heroImage);
       if (base || staging) html = html.replace("index,follow,max-image-preview:large","noindex,nofollow");
       if (page.name || page.post) {
         const image = page.post && resultPhoto(page.post)?.src;

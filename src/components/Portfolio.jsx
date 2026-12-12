@@ -342,8 +342,59 @@ export function ProjectDialog({ post, onClose, startTour = false }) {
     </dialog>
   );
 }
-export default function Portfolio({ base = "", category, onCategoryChange, type, onTypeChange: setType }) {
+export function ProjectGrid({ items, base = "", featured = false }) {
   const [selected, setSelected] = useState(null);
+  return (
+    <>
+      <div className={featured ? s.grid + " " + s.featured : s.grid}>
+        {items.map((p) => (
+          <article className={s.card} key={p.id}>
+            <button
+              className={s.cardPreview}
+              onClick={() => setSelected(p)}
+              aria-label={(featured ? "Ver obra destacada: " : "Ver trabajo: ") + p.title}
+            >
+              <BeforeAfter repair={p.type === "repair"} images={p.images} compact />
+              <span className={s.photoCount}>
+                <Icon name="expand" />
+                {p.images.length}
+                {p.videos?.length > 0 && <span className={s.videoCount}> · ▶ {p.videos.length}<span className={s.srOnly}>{p.videos.length === 1 ? " video" : " videos"}</span></span>}
+              </span>
+            </button>
+            <div className={s.cardBody}>
+              <p className="eyebrow">
+                {[typeLabels[p.type], ...postCategories(p)]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <h3>
+                <a href={base + projectPath(p)} onClick={event => {
+                  if ((base && !featured) || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  setSelected(p);
+                }}>{base ? projectTitle(p) : p.title}</a>
+              </h3>
+              <div className={s.cardMeta}>
+                <span>{locationOf(p) || "Antes y después"}</span>
+                <IconButton
+                  icon="right"
+                  label={"Abrir " + p.title}
+                  onClick={() => setSelected(p)}
+                />
+              </div>
+              <SimilarWorkContact post={p} />
+            </div>
+          </article>
+        ))}
+      </div>
+      {selected && (
+        <ProjectDialog post={selected} onClose={() => setSelected(null)} />
+      )}
+    </>
+  );
+}
+
+export default function Portfolio({ base = "", category, onCategoryChange, type, onTypeChange: setType }) {
   const visible = [...posts]
     .sort((a, b) => b.date.localeCompare(a.date))
     .filter(
@@ -397,47 +448,7 @@ export default function Portfolio({ base = "", category, onCategoryChange, type,
             </button>
           ))}
         </div>
-        <div className={s.grid}>
-          {visible.map((p) => (
-            <article className={s.card} key={p.id}>
-              <button
-                className={s.cardPreview}
-                onClick={() => setSelected(p)}
-                aria-label={"Ver trabajo: " + p.title}
-              >
-                <BeforeAfter repair={p.type === "repair"} images={p.images} compact />
-                <span className={s.photoCount}>
-                  <Icon name="expand" />
-                  {p.images.length}
-                  {p.videos?.length > 0 && <span className={s.videoCount}> · ▶ {p.videos.length}<span className={s.srOnly}>{p.videos.length === 1 ? " video" : " videos"}</span></span>}
-                </span>
-              </button>
-              <div className={s.cardBody}>
-                <p className="eyebrow">
-                  {[typeLabels[p.type], ...postCategories(p)]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
-                <h3>
-                  <a href={base + projectPath(p)} onClick={event => {
-                    if (base || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-                    event.preventDefault();
-                    setSelected(p);
-                  }}>{base ? projectTitle(p) : p.title}</a>
-                </h3>
-                <div className={s.cardMeta}>
-                  <span>{locationOf(p) || "Antes y después"}</span>
-                  <IconButton
-                    icon="right"
-                    label={"Abrir " + p.title}
-                    onClick={() => setSelected(p)}
-                  />
-                </div>
-                <SimilarWorkContact post={p} />
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectGrid items={visible} base={base}/>
         {!visible.length && (
           <p className={s.empty}>
             {!posts.length
@@ -445,9 +456,6 @@ export default function Portfolio({ base = "", category, onCategoryChange, type,
               : "Todavía no hay trabajos publicados con estos filtros."}{" "}
             <a href="#contacto">Consultar por un trabajo ↗</a>
           </p>
-        )}
-        {selected && (
-          <ProjectDialog post={selected} onClose={() => setSelected(null)} />
         )}
       </div>
     </section>

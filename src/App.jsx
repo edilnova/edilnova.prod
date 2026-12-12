@@ -1,11 +1,10 @@
 import { route } from "./pages";
-import { Detail, Proposal, Questions, FloatingQuote } from "./components/Pages";
+import { Detail, HomeIntro, Proposal, Questions, FloatingQuote } from "./components/Pages";
 import Warranty from "./components/Warranty";
 import BackToTop from "./components/BackToTop";
 import React, { useState } from "react";
 import {
   Header,
-  Hero,
   Services,
   Contact,
   Footer,
@@ -34,8 +33,8 @@ export default function App({
           <Detail base={base} page={page}/>
         ) : (
           <>
+            <HomeIntro base={base}/>
             {base ? <Proposal base={base}/> : <>
-            <Hero />
             <Services onSelect={selectCategory} />
             <Repairs
               onViewRepairs={() => {
@@ -53,7 +52,7 @@ export default function App({
               type={workType}
               onTypeChange={setWorkType}
             />
-            {base && <Questions base={base}/>}
+            <Questions base={base}/>
             <Contact base={base}/>
           </>
         )}

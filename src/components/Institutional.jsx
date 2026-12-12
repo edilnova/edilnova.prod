@@ -53,22 +53,6 @@ export function Header({ warrantyPage = false, base = "" }) {
     </header>
   );
 }
-export function Hero() {
-  return (
-    <section className={s.hero} id="inicio">
-      <div className="wrap">
-        <p className="eyebrow">MONTEVIDEO · URUGUAY</p>
-        <h1>
-          Instalaciones, reparaciones,
-          <br className={s.break} /> reformas y <em>mantenimiento edilicio</em>
-        </h1>
-        <ContactAction className={s.textLink}>
-          Consultar por un trabajo ↗
-        </ContactAction>
-      </div>
-    </section>
-  );
-}
 export function Services({ onSelect }) {
   return (
     <section className={s.services} id="servicios">
