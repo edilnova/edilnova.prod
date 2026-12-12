@@ -36,7 +36,7 @@ const featured = [tour, kitchen, projects.find(p=>/azotea/i.test(p.title))?.post
 export function HomeIntro({base}) {
   return <>
     <section id="inicio" className={s.hero}>
-      <img src="/images/portada-bano.jpg" alt="Baño renovado con espejo rectangular, ducha negra y revestimiento marmolado" fetchPriority="high"/>
+      <img src="/images/portada-buceo.webp" alt="Baño remodelado en Buceo con mampara de vidrio, grifería negra y nicho iluminado" fetchPriority="high"/>
       <div className="wrap">
         <p className="eyebrow">EDILNOVA · MONTEVIDEO</p>
         <h1>Reparaciones y reformas en Montevideo</h1>

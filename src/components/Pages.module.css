@@ -5,7 +5,7 @@
   .hero img{
     left:auto;
     width:min(51%,780px);
-    object-position:50% 80%;
+    object-position:50% 64%;
     mask-image:linear-gradient(to right,transparent,black 36%);
   }
   .hero>div>p:not(:global(.eyebrow)),.hero>div>h1,.hero .actions{max-width:min(49%,540px)}
@@ -44,7 +44,7 @@
 .float:hover{background:#08432e}
 @media(max-width:900px){.services{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
-.hero img{object-position:50% 28%}
+.hero img{object-position:50% 70%}
 .hero:after{background:linear-gradient(95deg,#0b1c2ade,#0b1c2a94)}
 .gallery,.tour{grid-template-columns:1fr;gap:24px}
 .tour>div{padding:0 20px 24px}

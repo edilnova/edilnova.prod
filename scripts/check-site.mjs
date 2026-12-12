@@ -49,7 +49,7 @@ for (const asset of [
   "icon-512.png",
   "site.webmanifest",
   "images/edilnova-compartir.jpg",
-  "images/portada-bano.jpg",
+  "images/portada-buceo.webp",
   "404.html",
 ])
   await access("dist/" + asset);
