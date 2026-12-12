@@ -15,7 +15,7 @@ function Gallery({items, base}) {
 }
 
 function Quote({subject, children="Cotizar por WhatsApp", className="btn"}) {
-  return <ContactAction className={className} message={"Hola, quisiera solicitar una cotización sin cargo para " + subject + ". Mi barrio es ____. ¿Puedo enviarles fotos?"}>{children}</ContactAction>;
+  return <ContactAction className={className} message={"Hola, quisiera solicitar una cotización sin cargo para " + subject + "."}>{children}</ContactAction>;
 }
 
 function Tour({post}) {
@@ -66,7 +66,7 @@ export function Proposal({base}) {
     <section className={"wrap "+s.block} id="consulta">
       <p className="eyebrow">CÓMO TRABAJAMOS</p><h2>De la consulta a la entrega</h2>
       <ol className={s.steps}>{[
-        ["Consulta","Envíenos fotos, su barrio y una descripción del problema."],
+        ["Consulta","Cuéntenos qué necesita resolver y en qué barrio está."],
         ["Evaluación","Coordinamos el diagnóstico sin cargo y revisamos las alternativas."],
         ["Presupuesto","Detallamos los trabajos, los materiales y sus costos antes de empezar."],
         ["Entrega","Revisamos el resultado y entregamos la garantía según el servicio contratado."]
@@ -81,7 +81,7 @@ export function Questions({base}) {
     <h2>Antes de contratar</h2>
     <p><ContactValue field="name"/>, técnico de mantenimiento edilicio en Jacinto Vera, Montevideo. Trabajamos en hogares, edificios y comercios.</p>
     <details><summary>¿Cuánto cuesta pedir un presupuesto?</summary><p>La cotización y el diagnóstico son sin cargo. El presupuesto detalla el trabajo y los materiales.</p></details>
-    <details><summary>¿Hacen reparaciones pequeñas?</summary><p>Sí. Puede consultarnos por una pérdida, un tomacorriente o una puerta que no cierra. Envíenos una foto y su barrio.</p></details>
+    <details><summary>¿Hacen reparaciones pequeñas?</summary><p>Sí. Puede consultarnos por una pérdida, un tomacorriente o una puerta que no cierra.</p></details>
     <details><summary>¿Qué garantía tiene mi trabajo?</summary><p>La cobertura depende del servicio y figura en el certificado individual. <a href={base+"/garantias"}>Consultar plazos y condiciones</a></p></details>
   </section>;
 }

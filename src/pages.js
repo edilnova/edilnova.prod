@@ -19,14 +19,14 @@ const details = {
   Electricidad: "Atendemos fallas en tomacorrientes, interruptores e iluminación. Para una reforma, podemos evaluar los puntos de luz y las tomas que necesita según la distribución de los ambientes.",
   "Mantenimiento edilicio": "Atendemos arreglos puntuales y trabajos de conservación en viviendas, comercios y espacios comunes. Si tiene varios pendientes, envíenos una lista por ambiente para cotizarlos en conjunto.",
   Pintura: "Preparamos y pintamos paredes y cielorrasos. Para evaluar el trabajo, nos sirve conocer las medidas aproximadas, el estado de la pintura y si hay manchas o desprendimientos.",
-  Impermeabilización: "Evaluamos filtraciones en azoteas y problemas de humedad. Cuéntenos si las manchas aparecen después de la lluvia y en qué ambiente se ven. Una foto de la zona afectada ayuda a preparar la visita.",
+  Impermeabilización: "Evaluamos filtraciones en azoteas y problemas de humedad. Cuéntenos si las manchas aparecen después de la lluvia y en qué ambiente se ven.",
   Yeso: "Construimos tabiques y cielorrasos de yeso para dividir ambientes o renovar terminaciones. Indíquenos el ancho, la altura y si la nueva división llevará puertas o instalaciones eléctricas.",
   Reformas: "Coordinamos los trabajos de sanitaria, electricidad, albañilería y terminaciones según el proyecto. Podemos partir de una idea o de un plano y, cuando corresponde, preparar una visualización digital.",
-  Carpintería: "Ajustamos puertas que rozan, reparamos muebles e instalamos elementos de madera. Envíenos una foto general y otra del herraje, marco o sector dañado para evaluar el arreglo.",
+  Carpintería: "Ajustamos puertas que rozan, reparamos muebles e instalamos elementos de madera. También evaluamos daños en marcos y herrajes.",
   Revestimiento: "Colocamos y renovamos pisos y revestimientos de pared. Para cotizar, indíquenos la superficie aproximada, si hay piezas que retirar y qué material le gustaría colocar.",
   Albañilería: "Realizamos muros, revoques y contrapisos. Podemos evaluar desde una reparación localizada hasta la preparación de una superficie para colocar nuevos pisos o revestimientos.",
   "Reformas de baños": "Renovamos baños combinando sanitaria, electricidad, revestimientos y mobiliario. Cuéntenos si quiere mantener la distribución o cambiar de lugar la ducha, la bacha o el inodoro.",
-  "Reformas de cocinas": "Planificamos la renovación de revestimientos, mobiliario e instalaciones según el uso de su cocina. Una foto y las medidas de las paredes nos ayudan a evaluar la distribución.",
+  "Reformas de cocinas": "Planificamos la renovación de revestimientos, mobiliario e instalaciones según el uso de su cocina. Evaluamos la distribución en función del espacio disponible.",
 };
 export const servicePages = Object.entries(details).map(([name, text]) => {
   const room = name === "Reformas de baños" ? /baño/i : name === "Reformas de cocinas" ? /cocina/i : null;
