@@ -11,7 +11,6 @@ const server = await createServer({server:{middlewareMode:true},appType:"custom"
 try {
   const {default:App} = await server.ssrLoadModule("/src/App.jsx");
   const {pages,resultPhoto} = await server.ssrLoadModule("/src/pages.js");
-  const {heroImage} = await server.ssrLoadModule("/src/components/Pages.jsx");
   const template = await readFile("dist/index.html","utf8");
   const paths = new Set();
   for (const page of pages) {
@@ -28,7 +27,7 @@ try {
           .replace(/(<meta\s+(?:name|property)="(?:description|og:description|twitter:description)"\s+content=")[^"]*"/g,(_,prefix)=>prefix+escape(page.description)+'"')
           .replace(/(<meta\s+(?:name|property)="(?:og:title|twitter:title)"\s+content=")[^"]*"/g,(_,prefix)=>prefix+title+'"')
           .replace(/<link\s+rel="preload"[^>]*>/g,"");
-      } else html = html.replace("/images/portada-edilnova-limpia.webp",heroImage);
+      }
       if (base || staging) html = html.replace("index,follow,max-image-preview:large","noindex,nofollow");
       if (page.name || page.post) {
         const image = page.post && resultPhoto(page.post)?.src;

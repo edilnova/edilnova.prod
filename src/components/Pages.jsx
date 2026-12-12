@@ -32,12 +32,11 @@ function Tour({post}) {
 const tour = projects.find(p=>p.post.virtualTour)?.post;
 const kitchen = projects.find(p=>/cocina/i.test(p.title))?.post;
 const featured = [tour, kitchen, projects.find(p=>/azotea/i.test(p.title))?.post].filter(Boolean);
-export const heroImage = resultPhoto(kitchen || featured[0] || {images:[]})?.src || "/images/portada-edilnova-limpia.webp";
 
 export function HomeIntro({base}) {
   return <>
     <section id="inicio" className={s.hero}>
-      <img src={heroImage} alt={kitchen ? projectTitle(kitchen) : "Obra de EDILNOVA"} fetchPriority="high"/>
+      <img src="/images/portada-bano.jpg" alt="Baño renovado con espejo rectangular, ducha negra y revestimiento marmolado" fetchPriority="high"/>
       <div className="wrap">
         <p className="eyebrow">EDILNOVA · MONTEVIDEO</p>
         <h1>Reparaciones y reformas en Montevideo</h1>
