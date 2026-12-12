@@ -53,7 +53,29 @@ for (const asset of [
   "404.html",
 ])
   await access("dist/" + asset);
-let published = html + warranty;
+const sitemap = await readFile("dist/sitemap.xml", "utf8");
+assert.ok(!sitemap.includes("/test"));
+const paths = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
+const posts = JSON.parse(await readFile("src/content/posts.json","utf8"));
+assert.equal([...paths].filter(path=>path.startsWith("/trabajos/")).length,posts.length);
+assert.ok(paths.has("/servicios/reformas-de-banos"));
+let published = "";
+for (const path of paths) {
+  for (const base of ["","/test"]) {
+    const route = path === "/" ? base || "/" : base + path;
+    const page = await readFile("dist"+(route==="/" ? "/index" : route)+".html","utf8");
+    published += page;
+    assert.equal((page.match(/<h1[ >]/g)||[]).length,1,route);
+    assert.ok(page.includes('rel="canonical" href="https://edilnova.uy'+route+'"'),route);
+    assert.ok(page.includes('name="robots" content="'+(base||preview?"noindex,nofollow":"index,follow,max-image-preview:large")+'"'),route);
+    for (const link of page.matchAll(/<a\b[^>]*href="(\/[^"#]*)/g)) {
+      const href = link[1];
+      assert.equal(/^\/test(\/|$)/.test(href),!!base,route+" -> "+href);
+      assert.ok(paths.has(href.slice(base.length)||"/"),href);
+    }
+    for (const data of page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(data[1]);
+  }
+}
 for (const file of await readdir("dist/assets"))
   published += await readFile("dist/assets/" + file, "utf8");
 for (const contact of [

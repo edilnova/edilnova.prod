@@ -1,4 +1,5 @@
 import React from "react";
+import { servicePath } from "../pages";
 import { services } from "../services";
 import ServiceIcon from "./ServiceIcon";
 import PaymentMethods from "./PaymentMethods";
@@ -26,19 +27,19 @@ function Brand() {
     </span>
   );
 }
-export function Header({ warrantyPage = false }) {
+export function Header({ warrantyPage = false, base = "" }) {
   return (
     <header className={s.nav}>
-      <a href="/#inicio" aria-label="EDILNOVA, inicio">
+      <a href={(base || "/") + "#inicio"} aria-label="EDILNOVA, inicio">
         <Brand />
       </a>
       <nav aria-label="Navegación principal">
-        <a href="/#servicios">Servicios</a>
-        <a href="/#trabajos">Trabajos</a>
-        <a href="/garantias" aria-current={warrantyPage ? "page" : undefined}>
+        <a href={(base || "/") + "#servicios"}>Servicios</a>
+        <a href={(base || "/") + "#trabajos"}>Trabajos</a>
+        <a href={base + "/garantias"} aria-current={warrantyPage ? "page" : undefined}>
           Garantía
         </a>
-        <a href="/#contacto">Contacto</a>
+        <a href={(base || "/") + "#contacto"}>Contacto</a>
       </nav>
       <ContactAction
         className={"btn " + s.headerContact}
@@ -79,9 +80,15 @@ export function Services({ onSelect }) {
         <div className={s.cards}>
           {services.map((service) => (
             <a
-              href="/#trabajos"
+              href={servicePath(service.name)}
               key={service.name}
-              onClick={() => onSelect(service.name)}
+              onClick={event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                onSelect(service.name);
+                window.location.hash = "trabajos";
+                document.getElementById("trabajos")?.scrollIntoView();
+              }}
               className={s.service}
             >
               <ServiceIcon name={service.name} />
@@ -95,7 +102,7 @@ export function Services({ onSelect }) {
     </section>
   );
 }
-export function Contact() {
+export function Contact({ base = "" }) {
   return (
     <section className={s.contact} id="contacto">
       <div className="wrap">
@@ -113,7 +120,7 @@ export function Contact() {
           <ContactAction className="btn">Escribir por WhatsApp ↗</ContactAction>
         </div>
         <p>
-          <a className={s.textLink} href="/garantias">
+          <a className={s.textLink} href={base + "/garantias"}>
             Consultar cobertura y solicitar asistencia por garantía ↗
           </a>
         </p>

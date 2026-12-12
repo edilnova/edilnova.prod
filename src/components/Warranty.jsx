@@ -17,12 +17,12 @@ function Blocks({ blocks }) {
   );
 }
 
-export default function Warranty() {
+export default function Warranty({ base = "" }) {
   const services = policy.slice(2, 10);
   const conditions = policy.slice(10);
   return <section id="garantia" className={s.section} aria-labelledby="garantia-title">
     <div className="wrap">
-      <nav aria-label="Ruta de navegación" className={s.breadcrumb}><a href="/">Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Garantía</span></nav>
+      <nav aria-label="Ruta de navegación" className={s.breadcrumb}><a href={base || "/"}>Inicio</a><span aria-hidden="true"> / </span><span aria-current="page">Garantía</span></nav>
       <div className={s.intro}>
         <div>
           <p className="eyebrow">RESPALDO A CADA TRABAJO</p>

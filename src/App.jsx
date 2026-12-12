@@ -1,3 +1,5 @@
+import { route } from "./pages";
+import { Detail, Proposal, Questions, FloatingQuote } from "./components/Pages";
 import Warranty from "./components/Warranty";
 import BackToTop from "./components/BackToTop";
 import React, { useState } from "react";
@@ -14,7 +16,8 @@ import Repairs from "./components/Repairs";
 export default function App({
   path = typeof window === "undefined" ? "/" : window.location.pathname,
 }) {
-  const warrantyPage = /^\/garantias(?:\/|\.html)?$/.test(path);
+  const {base, page} = route(path);
+  const warrantyPage = page?.path === "/garantias";
   const [category, setCategory] = useState("Todos");
   const [workType, setWorkType] = useState("all");
   function selectCategory(value) {
@@ -23,12 +26,15 @@ export default function App({
   }
   return (
     <>
-      <Header warrantyPage={warrantyPage} />
+      <Header base={base} warrantyPage={warrantyPage} />
       <main id="contenido" tabIndex={-1}>
-        {warrantyPage ? (
-          <Warranty />
+        {!page ? <h1>Página no encontrada</h1> : warrantyPage ? (
+          <Warranty base={base} />
+        ) : page.path !== "/" ? (
+          <Detail base={base} page={page}/>
         ) : (
           <>
+            {base ? <Proposal base={base}/> : <>
             <Hero />
             <Services onSelect={selectCategory} />
             <Repairs
@@ -38,18 +44,22 @@ export default function App({
               }}
             />
             <RepairConsultation />
+            </>}
             <Portfolio
+              base={base}
               key={category}
               category={category}
               onCategoryChange={selectCategory}
               type={workType}
               onTypeChange={setWorkType}
             />
-            <Contact />
+            {base && <Questions base={base}/>}
+            <Contact base={base}/>
           </>
         )}
       </main>
       <Footer />
+      {base && !warrantyPage && <FloatingQuote/>}
       <BackToTop />
     </>
   );

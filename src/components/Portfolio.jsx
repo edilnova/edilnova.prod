@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from "react";
 import "../features/virtual-tour/card.css";
+import { projectPath, projectTitle, locationOf } from "../pages";
 import rawPosts from "../content/posts.json";
 import s from "./Portfolio.module.css";
 import { services, matchesService, postCategories } from "../services";
@@ -105,13 +106,13 @@ function BeforeAfter({ images, repair = false, compact = false, onOpen }) {
     </div>
   );
 }
-function ProjectDialog({ post, onClose }) {
+export function ProjectDialog({ post, onClose, startTour = false }) {
   const ref = useRef(null),
     touch = useRef(null),
     back = useRef(null),
     lastPhoto = useRef(null);
   const [active, setActive] = useState(null);
-  const [tourOpen, setTourOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(startTour);
   const tourButton = useRef(null);
   const closeTour = () => {setTourOpen(false); requestAnimationFrame(() => tourButton.current?.focus());};
   useEffect(() => {
@@ -341,7 +342,7 @@ function ProjectDialog({ post, onClose }) {
     </dialog>
   );
 }
-export default function Portfolio({ category, onCategoryChange, type, onTypeChange: setType }) {
+export default function Portfolio({ base = "", category, onCategoryChange, type, onTypeChange: setType }) {
   const [selected, setSelected] = useState(null);
   const visible = [...posts]
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -408,7 +409,7 @@ export default function Portfolio({ category, onCategoryChange, type, onTypeChan
                 <span className={s.photoCount}>
                   <Icon name="expand" />
                   {p.images.length}
-                  {p.videos?.length > 0 && <span className={s.videoCount}> · ▶ {p.videos.length}<span className={s.srOnly}> videos</span></span>}
+                  {p.videos?.length > 0 && <span className={s.videoCount}> · ▶ {p.videos.length}<span className={s.srOnly}>{p.videos.length === 1 ? " video" : " videos"}</span></span>}
                 </span>
               </button>
               <div className={s.cardBody}>
@@ -418,10 +419,14 @@ export default function Portfolio({ category, onCategoryChange, type, onTypeChan
                     .join(" · ")}
                 </p>
                 <h3>
-                  <button onClick={() => setSelected(p)}>{p.title}</button>
+                  <a href={base + projectPath(p)} onClick={event => {
+                    if (base || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    setSelected(p);
+                  }}>{base ? projectTitle(p) : p.title}</a>
                 </h3>
                 <div className={s.cardMeta}>
-                  <span>{p.location || "Antes y después"}</span>
+                  <span>{locationOf(p) || "Antes y después"}</span>
                   <IconButton
                     icon="right"
                     label={"Abrir " + p.title}
