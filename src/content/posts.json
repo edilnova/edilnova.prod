@@ -1,8 +1,8 @@
 [
   {
     "id": "572750b2-6935-45bd-95c6-f4d4c419ca7e",
-    "submissionId": "1fe548152a2e207498f368080ff26008",
-    "type": "repair",
+    "submissionId": "dcb27a775ce19475d9ef543694bb18cb",
+    "type": "remodel",
     "title": "Limpieza de baño y cambio de zócalos en Cordón",
     "category": "Mantenimiento edilicio",
     "categories": [
@@ -17,65 +17,66 @@
         "height": 1490,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-0.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Problema 1",
-        "stage": "Problema"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Antes 1",
+        "stage": "Antes"
       },
       {
         "width": 715,
         "height": 1480,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-1.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Resultado 2",
-        "stage": "Resultado"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Después 2",
+        "stage": "Después"
       },
       {
         "width": 618,
         "height": 1187,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-2.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Intervención 3",
-        "stage": "Intervención"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Durante 3",
+        "stage": "Durante"
       },
       {
         "width": 715,
         "height": 1287,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-3.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Intervención 4",
-        "stage": "Intervención"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Durante 4",
+        "stage": "Durante"
       },
       {
         "width": 715,
         "height": 1550,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-4.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Intervención 5",
-        "stage": "Intervención"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Durante 5",
+        "stage": "Durante"
       },
       {
         "width": 715,
         "height": 1410,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-5.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Intervención 6",
-        "stage": "Intervención"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Durante 6",
+        "stage": "Durante"
       },
       {
         "width": 715,
         "height": 1377,
         "watermark": "edilnova-v4",
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-6.webp",
-        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Intervención 7",
-        "stage": "Intervención"
+        "alt": "Limpieza de baño y cambio de zócalos en Cordón — Durante 7",
+        "stage": "Durante"
       }
     ],
     "videos": [
       {
         "src": "/uploads/53bd2b13-fc7b-47b3-8151-784f821bed59-video-0.mp4",
         "type": "video/mp4",
-        "stage": "Intervención"
+        "stage": "Durante"
       }
-    ]
+    ],
+    "updatedAt": "2026-12-12T16:52:58.851Z"
   },
   {
     "id": "cae3e704-5f1a-4ce7-a6dd-5186e8a7af1d",
