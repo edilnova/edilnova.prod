@@ -25,8 +25,8 @@
 @media(min-width:701px) {
   .hero img {
     left: auto;
-    width: min(70%);
-    object-position: 50% 80%;
+    width: min(60%);
+    object-position: 50% 75%;
     mask-image: linear-gradient(to right, transparent, black 36%);
   }
 
