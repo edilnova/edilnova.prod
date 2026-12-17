@@ -11,12 +11,14 @@ const server = await createServer({server:{middlewareMode:true},appType:"custom"
 try {
   const {default:App} = await server.ssrLoadModule("/src/App.jsx");
   const {pages,resultPhoto} = await server.ssrLoadModule("/src/pages.js");
+  const {professionalPages} = await server.ssrLoadModule("/src/professional.js");
   const template = await readFile("dist/index.html","utf8");
   const paths = new Set();
-  for (const page of pages) {
-    if (paths.has(page.path) || !/^\/[a-z0-9/-]*$/.test(page.path)) throw Error("Ruta inválida o duplicada: "+page.path);
-    paths.add(page.path);
-    for (const base of ["", "/test"]) {
+  for (const page of [...pages,...professionalPages]) {
+    const testOnly = professionalPages.some(item=>item.path===page.path);
+    if ((!testOnly && paths.has(page.path)) || !/^\/[a-z0-9/-]*$/.test(page.path)) throw Error("Ruta inválida o duplicada: "+page.path);
+    if (!testOnly) paths.add(page.path);
+    for (const base of (testOnly ? ["/test"] : ["", "/test"])) {
       const path = base && page.path === "/" ? base : base + page.path;
       const url = origin + path;
       let html = template.replace('rel="canonical" href="https://edilnova.uy/"','rel="canonical" href="'+url+'"')

@@ -12,11 +12,14 @@ import {
 import Portfolio from "./components/Portfolio";
 import RepairConsultation from "./components/RepairConsultation";
 import Repairs from "./components/Repairs";
+import ProfessionalArea, {ProfessionalInvitation} from "./components/ProfessionalArea";
+import {professionalPages} from "./professional";
 export default function App({
   path = typeof window === "undefined" ? "/" : window.location.pathname,
 }) {
   const {base, page} = route(path);
   const warrantyPage = page?.path === "/garantias";
+  const professionalPage = Boolean(base && professionalPages.some(item=>item.path===page?.path));
   const [category, setCategory] = useState("Todos");
   const [workType, setWorkType] = useState("all");
   function selectCategory(value) {
@@ -25,10 +28,12 @@ export default function App({
   }
   return (
     <>
-      <Header base={base} warrantyPage={warrantyPage} />
+      <Header base={base} warrantyPage={warrantyPage} professionalPage={professionalPage} />
       <main id="contenido" tabIndex={-1}>
         {!page ? <h1>Página no encontrada</h1> : warrantyPage ? (
           <Warranty base={base} />
+        ) : professionalPage ? (
+          <ProfessionalArea path={page.path}/>
         ) : page.path !== "/" ? (
           <Detail base={base} page={page}/>
         ) : (
@@ -52,13 +57,14 @@ export default function App({
               type={workType}
               onTypeChange={setWorkType}
             />
+            {base && <ProfessionalInvitation/>}
             <Questions base={base}/>
             <Contact base={base}/>
           </>
         )}
       </main>
-      <Footer />
-      {base && !warrantyPage && <FloatingQuote/>}
+      <Footer base={base} />
+      {base && !warrantyPage && !professionalPage && <FloatingQuote/>}
       <BackToTop />
     </>
   );

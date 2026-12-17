@@ -1,4 +1,5 @@
 import posts from "./content/posts.json";
+import {professionalPages} from "./professional";
 import { services, matchesService, postCategories } from "./services";
 
 export const slug = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -51,5 +52,5 @@ export function route(path) {
   const clean = path.replace(/\.html$|\/$/, "") || "/";
   const base = /^\/test(\/|$)/.test(clean) ? "/test" : "";
   const local = clean.slice(base.length) || "/";
-  return {base, page:pages.find(p=>p.path===local)};
+  return {base, page:[...pages, ...(base ? professionalPages : [])].find(p=>p.path===local)};
 }
