@@ -10,10 +10,8 @@ assert.match(
   /rel="canonical" href="https:\/\/edilnova\.uy\/garantias"/,
 );
 assert.match(warranty, /href="\/#contacto"/);
-assert.ok(warranty.includes('Enviar solicitud de garantía'));
-assert.ok(warranty.includes('name="reference"'));
-assert.ok(warranty.includes('name="address"'));
-assert.ok(warranty.includes('disabled=""'));
+assert.ok(!warranty.includes('<form'));
+assert.ok(warranty.includes('Solicitar asistencia por garantía por WhatsApp'));
 assert.ok((html.match(/href="\/garantias"/g) || []).length >= 3);
 assert.ok(!html.includes('id="garantia-title"'));
 assert.match(

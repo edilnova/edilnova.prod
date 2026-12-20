@@ -9,10 +9,9 @@ function loadTurnstile() {
   }).catch(error=>{scriptPromise=null;throw error;});
 }
 
-export default function useCollaboratorEmail(base="",form='collaborators') {
-  const warranty=form==='warranty';
-  const endpoint=base+(warranty?'/api/garantias':'/api/colaboradores');
-  const action=(warranty?'warranty':'collaborator')+(base?'_test':'_prod');
+export default function useCollaboratorEmail(base="") {
+  const endpoint=base+'/api/colaboradores';
+  const action='collaborator'+(base?'_test':'_prod');
   const verificationRef=useRef(null),widget=useRef(null),submissionId=useRef(null),busy=useRef(false),request=useRef(null);
   const [configuration,setConfiguration]=useState(null),[token,setToken]=useState(''),[error,setError]=useState(''),[sending,setSending]=useState(false),[delivered,setDelivered]=useState(false),[revision,setRevision]=useState(0);
   useEffect(()=>{
@@ -61,7 +60,7 @@ export default function useCollaboratorEmail(base="",form='collaborators') {
     busy.current=true;setSending(true);setError('');
     request.current=new AbortController();const timeout=setTimeout(()=>request.current?.abort(),65000);
     try {
-      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',signal:request.current.signal,body:JSON.stringify({...fields,...(!warranty?{specialties}:{}),website,submissionId:submissionId.current,token})});
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',signal:request.current.signal,body:JSON.stringify({...fields,specialties,website,submissionId:submissionId.current,token})});
       const result=await response.json().catch(()=>null);
       if(!response.ok||!result?.ok)throw Error(result?.error||'No se pudo confirmar el envío. No lo repita de inmediato; consulte con EDILNOVA.');
       setDelivered(true);
