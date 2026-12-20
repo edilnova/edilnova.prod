@@ -73,12 +73,12 @@ La galería de cada proyecto permite ampliar las fotografías y navegar entre el
 
 El visor mantiene el encabezado, el cierre y las flechas siempre dentro de la pantalla. Incluye miniaturas, contador, accesos por teclado y deslizamiento horizontal en la imagen. Las tarjetas se pueden abrir desde la comparación, el título o la flecha.
 
-## Área profesional de prueba
+## Área profesional
 
-Disponible exclusivamente en `/test/area-profesional`, `/test/empresas` y `/test/colaboradores`. Los accesos del encabezado, el pie y la invitación posterior al portfolio se muestran solo dentro de `/test`. Las rutas no se generan fuera de ese prefijo ni se incluyen en el sitemap público; las versiones de prueba permanecen sin indexar.
+Disponible en `/area-profesional`, `/empresas` y `/colaboradores`, con accesos en encabezado, pie y después del portfolio. Las mismas páginas bajo `/test` siguen disponibles y sin indexar. La presentación empresarial está en `public/documentos/` y su miniatura en `public/images/`.
 
-La presentación empresarial se conserva sin modificaciones en `public/test/documentos/presentacion-empresarial-edilnova.pdf`, con enlaces para abrir en una nueva pestaña o descargar. La miniatura está en `public/test/images/`.
+El formulario de correo público utiliza `/api/colaboradores`; las pruebas usan `/test/api/colaboradores`. Gmail API y OAuth conceden solo `gmail.send`. Turnstile valida `collaborator_prod` o `collaborator_test` según el endpoint, y Redis separa límites y duplicados por entorno. No se incluyen credenciales en los archivos publicados.
 
-El formulario de colaboradores prepara un mensaje para enviar manualmente por WhatsApp. No hay base de datos ni envío automático: la interfaz lo informa antes de completar los campos y al mostrar la solicitud preparada. Acepta varias especialidades y un enlace opcional a portfolio o fotografías; los archivos pueden adjuntarse directamente en WhatsApp. No se guardan perfiles ni borradores de datos personales en el navegador.
+**El envío permanece deshabilitado por defecto.** Por compatibilidad con la configuración existente, las variables siguen llamándose `TEST_COLLABORATORS_ENABLED` y `TEST_FORM_ORIGIN`. Mantenga la primera en `false` hasta configurar y probar los servicios. La guía completa está en [Gmail OAuth](docs/GMAIL-OAUTH-TEST.md).
 
-Verificación: `npm run build`, `npm run check:site` y `npx playwright test tests/professional.spec.js`. Las pruebas de contacto interceptan la apertura de WhatsApp, sin enviar mensajes.
+Verificación: `npm run test:mail`, `npm run build`, `npm run check:site`. Los tests de correo simulan los proveedores y no envían mensajes reales.

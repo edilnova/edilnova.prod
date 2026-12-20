@@ -46,11 +46,11 @@ export const projects = posts.map(post => {
 export const pages = [
   {path:"/", title:"Reparaciones y reformas en Montevideo"},
   {path:"/garantias", title:"Política de garantía", description:"Consulte los plazos de garantía por servicio, las condiciones de cobertura y cómo solicitar asistencia en EDILNOVA."},
-  ...servicePages, ...projects,
+  ...servicePages, ...projects, ...professionalPages,
 ];
 export function route(path) {
   const clean = path.replace(/\.html$|\/$/, "") || "/";
   const base = /^\/test(\/|$)/.test(clean) ? "/test" : "";
   const local = clean.slice(base.length) || "/";
-  return {base, page:[...pages, ...(base ? professionalPages : [])].find(p=>p.path===local)};
+  return {base, page:pages.find(p=>p.path===local)};
 }

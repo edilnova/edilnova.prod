@@ -19,7 +19,7 @@ export default function App({
 }) {
   const {base, page} = route(path);
   const warrantyPage = page?.path === "/garantias";
-  const professionalPage = Boolean(base && professionalPages.some(item=>item.path===page?.path));
+  const professionalPage = Boolean(professionalPages.some(item=>item.path===page?.path));
   const [category, setCategory] = useState("Todos");
   const [workType, setWorkType] = useState("all");
   function selectCategory(value) {
@@ -33,7 +33,7 @@ export default function App({
         {!page ? <h1>Página no encontrada</h1> : warrantyPage ? (
           <Warranty base={base} />
         ) : professionalPage ? (
-          <ProfessionalArea path={page.path}/>
+          <ProfessionalArea path={page.path} base={base}/>
         ) : page.path !== "/" ? (
           <Detail base={base} page={page}/>
         ) : (
@@ -57,7 +57,7 @@ export default function App({
               type={workType}
               onTypeChange={setWorkType}
             />
-            {base && <ProfessionalInvitation/>}
+            <ProfessionalInvitation base={base}/>
             <Questions base={base}/>
             <Contact base={base}/>
           </>

@@ -57,7 +57,7 @@ for (const asset of [
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 assert.ok(!sitemap.includes("/test"));
 const paths = new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
-const testPaths = new Set(professionalPages.map(page=>page.path));
+
 const posts = JSON.parse(await readFile("src/content/posts.json","utf8"));
 assert.equal([...paths].filter(path=>path.startsWith("/trabajos/")).length,posts.length);
 assert.ok(paths.has("/servicios/reformas-de-banos"));
@@ -72,28 +72,22 @@ for (const path of paths) {
     assert.ok(page.includes('name="robots" content="'+(base||preview?"noindex,nofollow":"index,follow,max-image-preview:large")+'"'),route);
     for (const link of page.matchAll(/<a\b[^>]*href="(\/[^"#]*)/g)) {
       const href = link[1];
+      if (href===professionalPdf) continue;
       assert.equal(/^\/test(\/|$)/.test(href),!!base,route+" -> "+href);
-      assert.ok(paths.has(href.slice(base.length)||"/") || (base && testPaths.has(href.slice(base.length))),href);
+      assert.ok(paths.has(href.slice(base.length)||"/"),href);
     }
     for (const data of page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)) JSON.parse(data[1]);
   }
 }
-for (const path of testPaths) {
-  assert.ok(!paths.has(path));
-  await assert.rejects(access("dist"+path+".html"));
-  const page = await readFile("dist/test"+path+".html","utf8");
-  published += page;
-  assert.equal((page.match(/<h1[ >]/g)||[]).length,1);
-  assert.ok(page.includes('name="robots" content="noindex,nofollow"'));
-  assert.ok(page.includes('rel="canonical" href="https://edilnova.uy/test'+path+'"'));
-  for (const link of page.matchAll(/<a\b[^>]*href="(\/[^"#]*)/g)) {
-    const href = link[1];
-    assert.ok(href.startsWith("/test"),href);
-    assert.ok(href===professionalPdf || paths.has(href.slice(5)||"/") || testPaths.has(href.slice(5)),href);
-  }
-}
+for (const page of professionalPages) assert.ok(paths.has(page.path));
+const collaborators = await readFile("dist/colaboradores.html","utf8");
+assert.ok(collaborators.includes("Enviar presentación por correo"));
+assert.ok(collaborators.includes('disabled=""'));
+assert.ok(!collaborators.includes("Continuar en WhatsApp"));
+assert.ok(html.includes('href="/area-profesional"'));
+assert.ok(html.includes('href="/colaboradores"'));
 assert.equal((await readFile("dist"+professionalPdf)).subarray(0,5).toString(),"%PDF-");
-await access("dist/test/images/presentacion-empresarial.webp");
+await access("dist/images/presentacion-empresarial.webp");
 for (const file of await readdir("dist/assets"))
   published += await readFile("dist/assets/" + file, "utf8");
 for (const contact of [

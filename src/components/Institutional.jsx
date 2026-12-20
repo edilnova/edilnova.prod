@@ -30,7 +30,7 @@ function Brand() {
 }
 export function Header({ warrantyPage = false, base = "", professionalPage = false }) {
   return (
-    <header className={s.nav + (base ? " " + professionalStyles.testHeader : "")}>
+    <header className={s.nav + " " + professionalStyles.testHeader}>
       <a href={(base || "/") + "#inicio"} aria-label="EDILNOVA, inicio">
         <Brand />
       </a>
@@ -41,7 +41,7 @@ export function Header({ warrantyPage = false, base = "", professionalPage = fal
           Garantía
         </a>
         <a href={(base || "/") + "#contacto"}>Contacto</a>
-        {base && <a className={professionalStyles.professionalLink} href="/test/area-profesional" aria-current={professionalPage ? "page" : undefined}>Área profesional</a>}
+        {<a className={professionalStyles.professionalLink} href={base+"/area-profesional"} aria-current={professionalPage ? "page" : undefined}>Área profesional</a>}
       </nav>
       <ContactAction
         className={"btn " + s.headerContact}
@@ -124,7 +124,7 @@ export function Footer({base = ""}) {
         <p>Jacinto Vera - Montevideo, Uruguay</p>
         <p>RUT: 221134100013</p>
         <small>© {new Date().getFullYear()} EDILNOVA.</small>
-        {base && <nav className={professionalStyles.footerLinks} aria-label="Área profesional"><a href="/test/empresas">Empresas</a><a href="/test/colaboradores">Red de colaboradores</a></nav>}
+        {<nav className={professionalStyles.footerLinks} aria-label="Área profesional"><a href={base+"/empresas"}>Empresas</a><a href={base+"/colaboradores"}>Red de colaboradores</a></nav>}
         <ContactAction
           kind="developer"
           className={s.developerCredit}

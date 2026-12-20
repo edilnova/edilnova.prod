@@ -7,6 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build && node scripts/finalize-build.mjs",
     "preview": "vite preview --host 0.0.0.0",
+    "gmail:authorize": "node scripts/gmail-oauth.mjs",
+    "test:mail": "node --test tests/collaborators-mail.test.mjs",
     "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
