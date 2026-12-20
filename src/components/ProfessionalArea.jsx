@@ -45,8 +45,8 @@ function ProfessionalHome() {
     <Breadcrumbs current="Área profesional"/>
     <header className={s.pageIntro}><p className="eyebrow">EDILNOVA · ÁREA PROFESIONAL</p><h1>Relaciones de trabajo, <em>con una propuesta clara.</em></h1><p>Un espacio para organizaciones que necesitan resolver trabajos edilicios y para profesionales independientes interesados en establecer vínculos de colaboración.</p></header>
     <div className={s.destinations}>
-      <a href={base+"/empresas"}><span className={s.number}>01 / EMPRESAS</span><h2>Soluciones para su organización.</h2><p>Conozca nuestra propuesta para inmobiliarias, administradores, estudios, constructoras y comercios.</p><strong>Conocer la propuesta empresarial <span aria-hidden="true">→</span></strong></a>
-      <a href={base+"/colaboradores"}><span className={s.number}>02 / COLABORADORES</span><h2>Red de profesionales y oficios.</h2><p>Buscamos profesionales, técnicos, trabajadores independientes y empresas interesados en participar en proyectos de EDILNOVA, aportando sus servicios y especialidades bajo condiciones acordadas para cada intervención.</p><strong>Postularse como colaborador <span aria-hidden="true">→</span></strong></a>
+      <a href={base+"/empresas"}><span className={s.number}>01 / SOLUCIONES PARA SU ORGANIZACIÓN</span><h2>Empresas</h2><p>Conozca nuestra propuesta para inmobiliarias, administradores, estudios, constructoras y comercios.</p><strong>Conocer la propuesta empresarial <span aria-hidden="true">→</span></strong></a>
+      <a href={base+"/colaboradores"}><span className={s.number}>02 / RED DE PROFESIONALES Y OFICIOS</span><h2>Colaboradores</h2><p>Buscamos profesionales, técnicos, trabajadores independientes y empresas interesados en participar en proyectos de EDILNOVA, aportando sus servicios y especialidades bajo condiciones acordadas para cada intervención.</p><strong>Postularse como colaborador <span aria-hidden="true">→</span></strong></a>
     </div>
     <p className={s.returnLink}>¿Busca una reparación o reforma para su hogar? <a href={base+"/#servicios"}>Consultar servicios para particulares →</a></p>
     <PdfPresentation compact/>
