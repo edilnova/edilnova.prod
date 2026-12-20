@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {makeHandler,validateSubmission,configuration} from '../server/collaborators.mjs';
+import {collaboratorFields} from '../src/professional.js';
 
 const id='e4139582-f083-4a15-b92c-b848ef579ba7';
 const payload=()=>({name:'Empresa de prueba',phone:'099123456',email:'perfil@example.com',zone:'Montevideo',experience:'Cinco años',description:'Servicios de mantenimiento.',portfolio:'https://example.com/trabajos',specialties:['Electricidad','Sanitaria'],submissionId:id,token:'challenge-token',website:''});
@@ -30,6 +31,19 @@ function fixture(options={}) {
   }
   return {env,store,calls,logs,invoke};
 }
+
+test('el formulario excluye campos inyectados por Turnstile sin relajar la validación del servidor',async()=>{
+  const data=new FormData();
+  for(const [key,value] of Object.entries(payload()))if(typeof value==='string')data.set(key,value);
+  data.set('cf-turnstile-response','hidden-challenge-token');
+  data.set('unexpected','extra');
+  const fields=collaboratorFields(data);
+  assert.equal('cf-turnstile-response' in fields,false);
+  assert.equal('unexpected' in fields,false);
+  const result=await fixture().invoke({body:{...fields,specialties:payload().specialties,submissionId:id,token:'challenge-token'}});
+  assert.equal(result.code,200);
+  assert.throws(()=>validateSubmission({...payload(),'cf-turnstile-response':'hidden-challenge-token'}));
+});
 
 test('cerrado por defecto y configuración pública sin secretos',async()=>{
   const disabled=fixture({env:{TEST_COLLABORATORS_ENABLED:'false'}});assert.equal((await disabled.invoke()).code,503);assert.deepEqual((await disabled.invoke({method:'GET'})).data,{enabled:false});assert.equal(disabled.calls.length,0);

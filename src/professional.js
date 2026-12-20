@@ -5,6 +5,10 @@ export const professionalPages = [
 ];
 export const professionalPdf = "/documentos/presentacion-empresarial-edilnova.pdf";
 
+export function collaboratorFields(formData) {
+  return Object.fromEntries(["name","phone","email","zone","experience","description","portfolio","website"].map(key=>[key,String(formData.get(key) ?? "").trim()]));
+}
+
 export function collaboratorMessage(fields, specialties) {
   return [
     "Hola, quisiera presentar mis servicios y especialidades para participar de forma independiente en proyectos de EDILNOVA.",

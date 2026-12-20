@@ -3,7 +3,7 @@ import {ContactAction} from "./ProtectedContact";
 import {ProjectGrid} from "./Portfolio";
 import {projects} from "../pages";
 import {services} from "../services";
-import {professionalPdf} from "../professional";
+import {professionalPdf,collaboratorFields} from "../professional";
 import useCollaboratorEmail from "./useCollaboratorEmail";
 import s from "./ProfessionalArea.module.css";
 
@@ -91,7 +91,7 @@ function CollaboratorForm() {
     event.preventDefault();
     if (!specialties.length) {setError("Seleccione al menos una profesión o especialidad.");formRef.current.querySelector('input[type="checkbox"]').focus();return;}
     setError("");
-    const fields = Object.fromEntries([...new FormData(formRef.current)].map(([key,value])=>[key,String(value).trim()]));
+    const fields = collaboratorFields(new FormData(formRef.current));
     for (const key of ["name","phone","email","zone","experience","description"]) {
       if (!fields[key]) {formRef.current.elements[key].setCustomValidity("Complete este campo.");formRef.current.elements[key].reportValidity();return;}
     }

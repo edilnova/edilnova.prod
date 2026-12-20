@@ -21,7 +21,7 @@ export default function useCollaboratorEmail(base="") {
   useEffect(()=>{
     if(!configuration?.enabled)return;
     let alive=true;submissionId.current ||= crypto.randomUUID();
-    loadTurnstile().then(()=>{if(!alive||!verificationRef.current)return;widget.current=window.turnstile.render(verificationRef.current,{sitekey:configuration.siteKey,action:base?'collaborator_test':'collaborator_prod',cData:submissionId.current,language:'es',size:'compact',callback:value=>{if(alive)setToken(value);},'expired-callback':()=>{if(alive)setToken('');},'error-callback':()=>{if(alive){setToken('');setError('No se pudo completar la verificación de seguridad. Inténtelo de nuevo.');}}});}).catch(()=>{if(alive)setError('No se pudo cargar la verificación de seguridad. Compruebe la conexión y vuelva a abrir esta página.');});
+    loadTurnstile().then(()=>{if(!alive||!verificationRef.current)return;widget.current=window.turnstile.render(verificationRef.current,{sitekey:configuration.siteKey,action:base?'collaborator_test':'collaborator_prod',cData:submissionId.current,language:'es',size:'compact','response-field':false,callback:value=>{if(alive)setToken(value);},'expired-callback':()=>{if(alive)setToken('');},'error-callback':()=>{if(alive){setToken('');setError('No se pudo completar la verificación de seguridad. Inténtelo de nuevo.');}}});}).catch(()=>{if(alive)setError('No se pudo cargar la verificación de seguridad. Compruebe la conexión y vuelva a abrir esta página.');});
     return()=>{alive=false;if(widget.current!==null){window.turnstile?.remove(widget.current);widget.current=null;}};
   },[configuration,revision,base]);
   function clearResult() {
