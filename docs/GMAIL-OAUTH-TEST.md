@@ -2,6 +2,8 @@
 
 ## Alcance y estado
 
+El formulario de garantía utiliza `/api/garantias` desde `/garantias` y `/test/api/garantias` desde `/test/garantias`, con acciones Turnstile `warranty_prod` y `warranty_test`. Reutiliza todas las variables existentes y el interruptor `TEST_COLLABORATORS_ENABLED`: no requiere configurar credenciales adicionales. El correo tiene asunto fijo «Solicitud de garantia», se entrega al destinatario configurado y no confirma cobertura. Los contadores de intentos son compartidos entre formularios; los registros de solicitudes son independientes. No se almacenan los datos personales del formulario en Redis ni en el navegador.
+
 El área profesional está preparada para `/area-profesional`, `/empresas` y `/colaboradores`. El formulario público utiliza `/api/colaboradores`. Las versiones `/test` se conservan para verificación, sin indexar; su formulario utiliza `/test/api/colaboradores`. Los dos endpoints verifican su propia página de origen y usan registros Redis separados (`prod:` y `test:`). Los contactos comerciales existentes mantienen su funcionamiento.
 
 Las variables **`TEST_COLLABORATORS_ENABLED` y `TEST_FORM_ORIGIN` conservan sus nombres heredados**, por compatibilidad con la configuración de Vercel. Se aplican también al formulario de producción. Mantenga `TEST_COLLABORATORS_ENABLED=false` hasta terminar las credenciales y protecciones; el cambio de rutas no activa el envío. La autorización y las variables las está configurando el usuario por separado.

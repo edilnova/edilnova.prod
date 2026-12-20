@@ -1,6 +1,7 @@
 import {createHmac} from 'node:crypto';
 import {services} from '../src/services.js';
 import {collaboratorMessage} from '../src/professional.js';
+import {warrantyMessage,warrantyFieldNames} from '../src/warranty.js';
 
 const MAX_BODY = 12 * 1024;
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,63}$/;
@@ -41,6 +42,21 @@ export function validateSubmission(value) {
   return {fields,specialties:[...new Set(value.specialties)].sort(),submissionId:value.submissionId,token:value.token};
 }
 
+export function validateWarrantySubmission(value) {
+  if (!value || typeof value!=='object' || Array.isArray(value)) reject(400,'Formulario inválido.');
+  if(Object.keys(value).some(key=>![...warrantyFieldNames,'submissionId','token'].includes(key))) reject(400,'Formulario inválido.');
+  if(value.website) reject(400,'No se pudo validar el formulario.');
+  const fields={};
+  for(const [key,max] of Object.entries({name:80,phone:30,email:120,reference:120,address:200,description:1500})) {
+    const text=value[key];
+    if(typeof text!=='string' || !text.trim() || text.length>max || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) || (key!=='description' && /[\r\n]/.test(text))) reject(400,'Revise los campos del formulario.');
+    fields[key]=text.trim();
+  }
+  if(!emailPattern.test(fields.email) || !/^[+\d() .-]{6,30}$/.test(fields.phone) || fields.phone.replace(/\D/g,'').length<6) reject(400,'Revise el correo electrónico y el teléfono.');
+  if(!uuidPattern.test(value.submissionId||'') || typeof value.token!=='string' || !value.token || value.token.length>2048) reject(400,'Complete la verificación de seguridad.');
+  return {fields,submissionId:value.submissionId,token:value.token};
+}
+
 async function bodyOf(req) {
   if (!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')) reject(415,'Formato de solicitud no admitido.');
   if (Number(req.headers['content-length']||0)>MAX_BODY) reject(413,'El formulario es demasiado extenso.');
@@ -55,7 +71,9 @@ async function bodyOf(req) {
 }
 
 const rateScript = `local a=redis.call('INCR',KEYS[1]); if a==1 then redis.call('EXPIRE',KEYS[1],3600) end; local b=redis.call('INCR',KEYS[2]); if b==1 then redis.call('EXPIRE',KEYS[2],86400) end; if a>5 or b>50 then return 0 end; return 1`;
-export function makeHandler({env=process.env,fetcher=fetch,now=()=>Date.now(),logger=console,testMode=false}={}) {
+export function makeHandler({env=process.env,fetcher=fetch,now=()=>Date.now(),logger=console,testMode=false,form='collaborators'}={}) {
+  if(!['collaborators','warranty'].includes(form))throw Error('Unknown form');
+  const warranty=form==='warranty';
   async function request(url,options) {
     const response=await fetcher(url,{...options,redirect:'error',signal:AbortSignal.timeout(7000)});
     if(!response.ok) throw Error('upstream');
@@ -67,7 +85,7 @@ export function makeHandler({env=process.env,fetcher=fetch,now=()=>Date.now(),lo
     if (!['GET','POST'].includes(req.method)) {res.setHeader('Allow','GET, POST');return answer(405,{error:'Método no permitido.'});}
     const config=configuration(env);
     const namespace=testMode?'test':'prod';
-    const formPath=testMode?'/test/colaboradores':'/colaboradores';
+    const formPath=(testMode?'/test':'')+(warranty?'/garantias':'/colaboradores');
     if(req.method==='GET') return answer(200,config?{enabled:true,siteKey:env.TURNSTILE_SITE_KEY}:{enabled:false});
     if(!config) return answer(503,{error:'El envío por correo todavía no está habilitado.'});
     let referrer;try {referrer=new URL(req.headers.referer||'');} catch {}
@@ -76,23 +94,23 @@ export function makeHandler({env=process.env,fetcher=fetch,now=()=>Date.now(),lo
     const redis=async command=>{const result=await request(env.UPSTASH_REDIS_REST_URL,{method:'POST',headers:{Authorization:'Bearer '+env.UPSTASH_REDIS_REST_TOKEN,'Content-Type':'application/json'},body:JSON.stringify(command)});if(result.error)throw Error('redis');return result.result;};
     let lockedKey, fingerprint, stage='validation';
     try {
-      const data=validateSubmission(await bodyOf(req));
+      const data=(warranty?validateWarrantySubmission:validateSubmission)(await bodyOf(req));
       fingerprint=hash(JSON.stringify([data.fields,data.specialties]));
-      const key=namespace+':collaborators:submission:'+hash(data.submissionId);
+      const key=namespace+':'+form+':submission:'+hash(data.submissionId);
       const ip=(String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'unknown')).split(',')[0].trim();
       if(await redis(['EVAL',rateScript,'2',namespace+':collaborators:ip:'+hash(ip),namespace+':collaborators:daily'])!==1) {res.setHeader('Retry-After','3600');return answer(429,{error:'Se alcanzó el límite de solicitudes. Inténtelo más tarde.'});}
       const previous=await redis(['GET',key]);
       if(previous) {const saved=JSON.parse(previous);if(saved.fingerprint!==fingerprint)reject(409,'La solicitud cambió. Recargue la página antes de volver a enviar.');if(saved.state==='sent')return answer(200,{ok:true});reject(409,'El envío está en proceso o no pudo confirmarse. No lo repita de inmediato; consulte con EDILNOVA antes de volver a enviarlo.');}
       stage='challenge';
       const verification=await request('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:data.token})});
-      if(!verification.success || verification.hostname!==config.hostname || verification.action!==(testMode?'collaborator_test':'collaborator_prod') || verification.cdata!==data.submissionId) reject(400,'No se pudo validar la verificación de seguridad. Vuelva a completarla.');
+      if(!verification.success || verification.hostname!==config.hostname || verification.action!==((warranty?'warranty':'collaborator')+(testMode?'_test':'_prod')) || verification.cdata!==data.submissionId) reject(400,'No se pudo validar la verificación de seguridad. Vuelva a completarla.');
       if(await redis(['SET',namespace+':collaborators:token:'+hash(data.token),'used','NX','EX','600'])!=='OK') reject(409,'La verificación ya fue utilizada. Vuelva a completarla.');
       if(await redis(['SET',key,JSON.stringify({state:'processing',fingerprint}),'NX','EX','86400'])!=='OK') reject(409,'Esta solicitud ya está en proceso.');
       lockedKey=key;stage='oauth';
       const oauth=await request('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:env.GMAIL_CLIENT_ID,client_secret:env.GMAIL_CLIENT_SECRET,refresh_token:env.GMAIL_REFRESH_TOKEN,grant_type:'refresh_token'}).toString()});
       if(typeof oauth.access_token!=='string' || !oauth.access_token) throw Error('oauth');
-      const encodedBody=Buffer.from(collaboratorMessage(data.fields,data.specialties),'utf8').toString('base64').match(/.{1,76}/g).join('\r\n');
-      const mime=[`From: EDILNOVA <${env.GMAIL_SENDER}>`,`To: ${env.GMAIL_RECIPIENT}`,`Reply-To: ${data.fields.email}`,'Subject: ['+(testMode?'EDILNOVA / TEST':'EDILNOVA')+'] Presentacion de servicios',`Message-ID: <${hash(data.submissionId)}@edilnova.uy>`,`Date: ${new Date(now()).toUTCString()}`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',encodedBody].join('\r\n');
+      const encodedBody=Buffer.from(warranty?warrantyMessage(data.fields):collaboratorMessage(data.fields,data.specialties),'utf8').toString('base64').match(/.{1,76}/g).join('\r\n');
+      const mime=[`From: EDILNOVA <${env.GMAIL_SENDER}>`,`To: ${env.GMAIL_RECIPIENT}`,`Reply-To: ${data.fields.email}`,'Subject: ['+(testMode?'EDILNOVA / TEST':'EDILNOVA')+'] '+(warranty?'Solicitud de garantia':'Presentacion de servicios'),`Message-ID: <${hash(warranty?'warranty:'+data.submissionId:data.submissionId)}@edilnova.uy>`,`Date: ${new Date(now()).toUTCString()}`,'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: base64','',encodedBody].join('\r\n');
       stage='gmail';
       const sent=await request('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',headers:{Authorization:'Bearer '+oauth.access_token,'Content-Type':'application/json'},body:JSON.stringify({raw:Buffer.from(mime).toString('base64url')})});
       if(!sent.id)throw Error('gmail');
@@ -102,7 +120,7 @@ export function makeHandler({env=process.env,fetcher=fetch,now=()=>Date.now(),lo
     } catch(error) {
       if(error instanceof FormError)return answer(error.status,{error:error.message});
       // No bodies, email addresses, tokens, provider errors or request headers in logs.
-      logger.error('collaborators_mail_failed',{stage,environment:namespace});
+      logger.error(form+'_mail_failed',{stage,environment:namespace});
       if(lockedKey) {
         // Preserve the lock when delivery is uncertain; never blindly resend a message.
         try{await redis(['SET',lockedKey,JSON.stringify({state:'unknown',fingerprint}),'EX','86400']);}catch{}

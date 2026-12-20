@@ -34,7 +34,7 @@ function PdfPresentation({compact = false}) {
       <div className={s.documentActions}>
         <a className="btn" href={professionalPdf} target="_blank" rel="noopener noreferrer">Ver presentación empresarial <span aria-hidden="true">↗</span></a>
         <a className={s.secondaryButton} href={professionalPdf} download="EDILNOVA-presentacion-empresarial.pdf">Descargar presentación empresarial <span aria-hidden="true">↓</span></a>
-      </div><p className={s.note}>PDF · 4 páginas · 1,2 MB. La opción de visualización abre una pestaña nueva.</p>
+      </div><p className={s.note}>PDF · 4 páginas · 1,5 MB. La opción de visualización abre una pestaña nueva.</p>
     </div>
   </section>;
 }
@@ -118,7 +118,7 @@ function CollaboratorForm() {
     <label>Enlace a portfolio o fotografías de trabajos · opcional<input name="portfolio" type="url" maxLength={350} placeholder="https://" aria-describedby="portfolio-help"/></label><p className={s.note} id="portfolio-help">Puede compartir un sitio, perfil profesional o álbum de fotografías accesible mediante un enlace. No se admiten archivos adjuntos.</p>
     </fieldset>
     <p className={s.disclosure} id="collaboration-disclosure">La postulación no constituye una solicitud de empleo ni implica una relación laboral. Incorporarse a la red no garantiza la asignación de trabajos. Cada propuesta podrá aceptarse o rechazarse libremente; su alcance y sus condiciones económicas se acordarán previamente.</p>
-    {delivery.configuration===null ? <p className={s.note} role="status">Comprobando disponibilidad del envío…</p> : !delivery.configuration.enabled ? <p className={s.disclosure} role="status">El formulario de correo todavía no está habilitado. Puede consultar a EDILNOVA desde la <a href={base+"/#contacto"}>sección de contacto</a>.</p> : <><div ref={delivery.verificationRef}/><p className={s.note}>La verificación antiautomatización utiliza Cloudflare Turnstile. Al enviar, los datos de su presentación se procesan mediante Gmail para entregarlos a EDILNOVA. No se crea un perfil público.</p></>}
+    {delivery.configuration===null ? <p className={s.note} role="status">Comprobando disponibilidad del envío…</p> : !delivery.configuration.enabled ? <p className={s.disclosure} role="status">El formulario de correo todavía no está habilitado. Puede consultar a EDILNOVA desde la <a href={base+"/#contacto"}>sección de contacto</a>.</p> : <><div className={s.verificationPanel}><div ref={delivery.verificationRef} className={s.verificationWidget}/></div><p className={s.note}>La verificación antiautomatización utiliza Cloudflare Turnstile. Al enviar, los datos de su presentación se procesan mediante Gmail para entregarlos a EDILNOVA. No se crea un perfil público.</p></>}
     {delivery.error && <p className={s.error} role="alert">{delivery.error}</p>}
     <button className="btn" type="submit" disabled={!delivery.configuration?.enabled||delivery.sending||delivery.delivered} aria-describedby="form-channel collaboration-disclosure">{delivery.sending ? "Enviando presentación…" : delivery.delivered ? "Presentación enviada" : "Enviar presentación por correo"}</button>
     {delivery.delivered && <section className={s.prepared} role="status"><h3>Presentación enviada</h3><p>Gmail aceptó el envío a EDILNOVA. La recepción no implica la incorporación a la red ni garantiza la asignación de trabajos.</p></section>}

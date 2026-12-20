@@ -82,3 +82,9 @@ El formulario de correo público utiliza `/api/colaboradores`; las pruebas usan 
 **El envío permanece deshabilitado por defecto.** Por compatibilidad con la configuración existente, las variables siguen llamándose `TEST_COLLABORATORS_ENABLED` y `TEST_FORM_ORIGIN`. Mantenga la primera en `false` hasta configurar y probar los servicios. La guía completa está en [Gmail OAuth](docs/GMAIL-OAUTH-TEST.md).
 
 Verificación: `npm run test:mail`, `npm run build`, `npm run check:site`. Los tests de correo simulan los proveedores y no envían mensajes reales.
+
+## Solicitudes de garantía
+
+`/garantias` incorpora un formulario de asistencia por correo, con número de cotización o certificado, dirección del trabajo y descripción del inconveniente. No confirma cobertura automáticamente ni admite adjuntos. Se conserva el contacto por WhatsApp como alternativa.
+
+Usa `/api/garantias` y `/test/api/garantias`, las mismas credenciales Gmail/Turnstile/Redis y el mismo interruptor `TEST_COLLABORATORS_ENABLED`. No requiere variables nuevas. Las acciones Turnstile son `warranty_prod` y `warranty_test`; cada endpoint comprueba su propia página y acción. Los identificadores de solicitudes se separan por formulario y entorno, mientras que los límites de 5 intentos por IP/hora y 50 diarios se comparten entre ambos formularios. Una vez desplegado con el interruptor activo, el formulario de garantía también queda habilitado.

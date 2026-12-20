@@ -2,6 +2,7 @@ import React from "react";
 import policy from "../content/warranty.json";
 import { ContactAction, ContactValue } from "./ProtectedContact";
 import s from "./Warranty.module.css";
+import WarrantyForm from './WarrantyForm';
 
 function PolicyText({ text }) {
   return text.split(/(\{phone\}|\{email\})/g).map((part, i) =>
@@ -43,8 +44,10 @@ export default function Warranty({ base = "" }) {
       </details>)}</div>
       <div className={s.assistance}>
         <p>Para solicitar asistencia, indique su número de cotización o certificado y describa el inconveniente.</p>
-        <ContactAction className="btn" message="Hola, quisiera solicitar asistencia por garantía. Mi número de cotización o certificado es: " label="Solicitar asistencia por garantía por WhatsApp">Solicitar asistencia ↗</ContactAction>
+        <a className="btn" href="#solicitar-garantia">Solicitar revisión por correo ↓</a>
       </div>
+      <div className={s.requestForm}><WarrantyForm base={base}/></div>
+      <p className={s.alternative}>También puede <ContactAction message="Hola, quisiera solicitar asistencia por garantía. Mi número de cotización o certificado es: ">consultar por WhatsApp</ContactAction>.</p>
     </div>
   </section>;
 }

@@ -3,8 +3,8 @@ import {makeHandler} from './server/collaborators.mjs';
 import {resolve} from 'node:path';
 export default defineConfig(({mode})=>({
   plugins: [{name:'collaborators-api',configureServer(server){
-    for(const endpoint of ['/test/api/colaboradores','/api/colaboradores']) {
-      const handler=makeHandler({env:{...loadEnv(mode,process.cwd(),''),...process.env},testMode:endpoint.startsWith('/test/')});
+    for(const endpoint of ['/test/api/colaboradores','/api/colaboradores','/test/api/garantias','/api/garantias']) {
+      const handler=makeHandler({env:{...loadEnv(mode,process.cwd(),''),...process.env},testMode:endpoint.startsWith('/test/'),form:endpoint.endsWith('/garantias')?'warranty':'collaborators'});
       server.middlewares.use(endpoint,(req,res,next)=>{
         if(req.url.split('?')[0]!=='/' && req.url.split('?')[0]!=='')return next();
         res.status=code=>{res.statusCode=code;return res;};
